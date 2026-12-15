@@ -6,9 +6,7 @@ import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-app = Flask(__name__,
-            static_folder=BASE_DIR,
-            static_url_path='')
+app = Flask(__name__, static_folder=None)
 CORS(app)
 
 # ==================== MODEL LOADING ====================
@@ -39,15 +37,17 @@ def home():
 def health():
     return jsonify({'status': 'ok', 'model_loaded': model is not None}), 200
 
-@app.route('/<page>')
+@app.route('/<path:page>')
 def render_page(page):
-    """Serve root-level HTML files or pages/<page>.html"""
-    if os.path.exists(os.path.join(BASE_DIR, page)):
+    """Serve only frontend files, never app.py, .git or the model"""
+    if page == 'index.html':
         return send_from_directory(BASE_DIR, page)
-    page_html = page if page.endswith('.html') else f'{page}.html'
-    pages_dir = os.path.join(BASE_DIR, 'pages')
-    if os.path.exists(os.path.join(pages_dir, page_html)):
-        return send_from_directory(pages_dir, page_html)
+    folder, _, name = page.rpartition('/')
+    if folder in ('pages', 'css', 'js', 'assets/images') and not name.endswith('.docx'):
+        return send_from_directory(os.path.join(BASE_DIR, folder), name)
+    if not folder:
+        name = name if name.endswith('.html') else f'{name}.html'
+        return send_from_directory(os.path.join(BASE_DIR, 'pages'), name)
     return jsonify({'error': 'Page not found'}), 404
 
 # ==================== PREDICTION API ====================
@@ -66,34 +66,14 @@ def predict():
             if field not in data:
                 return jsonify({'error': f'Missing field: {field}'}), 400
 
-        # Features array
-        features = [
-            float(data['age']),
-            float(data['bmi']),
-            float(data['mmrc']),
-            float(data['packYears']),
-            float(data['exacerbations']),
-            float(data['occupationalExposure']),
-            float(data['fev1Fvc']),
-            float(data['fev1']),
-            float(data['oxygen']),
-            float(data['eosinophil']),
-            float(data['dlco']),
-            float(data['aat'])
-        ]
+        # Order MUST match model.feature_names_in_
+        features = [float(data[k]) for k in (
+            'age', 'bmi', 'packYears', 'fev1Fvc', 'fev1', 'oxygen',
+            'mmrc', 'exacerbations', 'occupationalExposure',
+            'eosinophil', 'dlco', 'aat')]
 
-        # Dummy prediction if model not loaded
         if model is None:
-            risk_score = calculate_dummy_risk(features)
-            prediction = 1 if risk_score > 50 else 0
-            result = "High Risk (COPD Detected)" if prediction == 1 else "Low Risk (Healthy)"
-            
-            return jsonify({
-                'prediction': str(prediction),
-                'risk_score': risk_score,
-                'result': result,
-                'mode': 'demo'
-            })
+            return jsonify({'error': 'Model not loaded'}), 503
 
         # Actual model prediction
         final_features = [np.array(features)]
@@ -116,16 +96,6 @@ def predict():
     except Exception as e:
         print("❌ Prediction Error:", e)
         return jsonify({'error': str(e)}), 500
-
-def calculate_dummy_risk(features):
-    """Dummy risk calculation for testing"""
-    risk_score = 0
-    if features[6] < 0.7: risk_score += 30  # fev1Fvc
-    if features[7] < 80: risk_score += 20    # fev1
-    if features[0] > 60: risk_score += 15    # age
-    if features[3] > 20: risk_score += 25    # packYears
-    if features[4] > 2: risk_score += 10     # exacerbations
-    return min(risk_score, 98)
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
