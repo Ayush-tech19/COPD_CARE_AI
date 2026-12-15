@@ -73,3 +73,18 @@ img, video, canvas, iframe { max-width: 100%; }
   .app-main div:has(> #messageInput) { flex-wrap: nowrap; }
   .app-main #messageInput { min-width: 0; }
 }
+
+/* Separate portrait photos for phones. If a mobile file is missing, the desktop photo shows. */
+@media (max-width: 640px) and (orientation: portrait) {
+  #home {
+    background-image: url('../assets/images/hero-bg-mobile.jpg'), url('../assets/images/hero-bg.jpg.png');
+    background-position: center bottom;
+  }
+  body.auth-page { background-image: none; }
+  body.auth-page::after {
+    content: ''; position: fixed; inset: 0; z-index: -1;
+    background:
+      url('../assets/images/login-bg-mobile.jpg') center / cover no-repeat,
+      url('../assets/images/login-bg.jpg.jpeg') center / cover no-repeat;
+  }
+}
