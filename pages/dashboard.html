@@ -432,6 +432,18 @@
         // Check authentication state
         auth.onAuthStateChanged((user) => {
             if (user) {
+                // Signup ke time profile save late hui ho to yahan puri kar do
+                let pending = null;
+                try { pending = JSON.parse(localStorage.getItem('pendingProfile') || 'null'); } catch (e) {}
+                if (pending && pending.uid === user.uid) {
+                    applyUserProfile(pending.firstName, pending.lastName, user.email, user.uid);
+                    const p = Object.assign({}, pending); delete p.uid;
+                    db.collection('users').doc(user.uid).set(Object.assign(p, {
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }), { merge: true })
+                        .then(() => localStorage.removeItem('pendingProfile'))
+                        .catch((e) => console.error('Pending profile save failed:', e));
+                }
                 const nameParts = (user.displayName || '').trim().split(' ');
                 const fallbackFirst = nameParts[0] || (user.email ? user.email.split('@')[0] : 'User');
                 const fallbackLast = nameParts.slice(1).join(' ') || '';

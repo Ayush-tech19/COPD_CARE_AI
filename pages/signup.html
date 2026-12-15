@@ -43,6 +43,9 @@
         .w-full { position: relative; z-index: 2; }
     </style>
     <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+    <link rel="prefetch" href="dashboard.html">
 </head>
 <body class="auth-page min-h-screen flex items-center justify-center md:justify-start md:pl-16 lg:pl-24 p-4">
     
@@ -187,8 +190,12 @@
         const auth = firebase.auth();
         const db = firebase.firestore();
 
+        let submitting = false;
+
         function handleSignup(event) {
             event.preventDefault();
+            if (submitting) return;   // double click / Enter + click se dusra request na jaye
+            const submitBtn = event.target.querySelector('button[type="submit"]');
 
             const firstName = document.getElementById('firstName').value;
             const lastName = document.getElementById('lastName').value;
@@ -211,28 +218,43 @@
             }
 
             // Create user with Firebase Authentication
+            submitting = true;
             saving = true;
+            const btnHTML = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = 'Creating account...'; }
             auth.createUserWithEmailAndPassword(email, password)
                 .then((userCredential) => {
                     const user = userCredential.user;
+                    const profile = { firstName, lastName, email, phone, city, state };
 
-                    // Save additional user data to Firestore
-                    return db.collection('users').doc(user.uid).set({
-                        firstName: firstName,
-                        lastName: lastName,
-                        email: email,
-                        phone: phone,
-                        city: city,
-                        state: state,
+                    // Profile ko pehle localStorage me rakho; dashboard ise Firestore me save kar dega agar yahan late ho
+                    localStorage.setItem('pendingProfile', JSON.stringify(Object.assign({ uid: user.uid }, profile)));
+
+                    // Firestore save ka max 1.5 second intezaar, uske baad dashboard par jao (atakna nahi chahiye)
+                    const save = db.collection('users').doc(user.uid).set(Object.assign({}, profile, {
                         createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                    });
+                    })).then(() => localStorage.removeItem('pendingProfile'))
+                      .catch((e) => console.error('Profile save failed:', e));
+                    const wait = new Promise((resolve) => setTimeout(resolve, 1500));
+                    return Promise.race([save, wait]);
                 })
                 .then(() => {
-                    // Redirect to dashboard
-                    window.location.href = 'dashboard.html';
+                    window.location.replace('dashboard.html');
                 })
                 .catch((error) => {
                     saving = false;
+                    submitting = false;
+                    if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = btnHTML; }
+                    if (error.code === 'auth/email-already-in-use') {
+                        if (confirm('Ye email pehle se registered hai. Login page par jaana hai?')) {
+                            window.location.href = 'login.html';
+                        }
+                        return;
+                    }
+                    if (error.code === 'auth/weak-password') {
+                        alert('Password kam se kam 6 characters ka rakho.');
+                        return;
+                    }
                     alert('Signup failed: ' + error.message);
                 });
         }

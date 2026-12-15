@@ -43,6 +43,9 @@
         .w-full { position: relative; z-index: 2; }
     </style>
     <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+    <link rel="prefetch" href="dashboard.html">
 </head>
 <body class="auth-page min-h-screen flex items-center justify-center md:justify-start md:pl-16 lg:pl-24 p-4">
     
@@ -107,13 +110,6 @@
                     Login to Dashboard
                 </button>
                 
-                <!-- Demo Credentials -->
-                <div class="mt-4 p-4 bg-blue-50 rounded-lg">
-                    <p class="text-sm text-blue-800 font-medium mb-2">Demo Credentials:</p>
-                    <p class="text-sm text-blue-600">Email: bharat@example.com</p>
-                    <p class="text-sm text-blue-600">Password: patient123</p>
-                    <button type="button" onclick="fillDemoCredentials()" class="text-xs text-blue-700 underline">Fill Demo</button>
-                </div>
                 
                 <!-- Sign Up Link -->
                 <p class="text-center mt-6 text-gray-600">
@@ -185,18 +181,37 @@
         }
 
         // Handle login with email/password
+        let loggingIn = false;
         function handleLogin(event) {
             event.preventDefault();
-            const email = document.getElementById('email').value;
+            if (loggingIn) return;   // double click se dobara request na jaye
+            const btn = event.target.querySelector('button[type="submit"]');
+            const btnHTML = btn ? btn.innerHTML : '';
+            const email = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
 
+            loggingIn = true;
+            saving = true;   // listener ko beech me redirect karne se roko, hum khud turant bhejenge
+            if (btn) { btn.disabled = true; btn.innerHTML = 'Logging in...'; }
+
             auth.signInWithEmailAndPassword(email, password)
-                .then((userCredential) => {
-                    // Login successful
-                    window.location.href = 'dashboard.html';
+                .then(() => {
+                    window.location.replace('dashboard.html');
                 })
                 .catch((error) => {
-                    alert('Login failed: ' + error.message);
+                    loggingIn = false;
+                    saving = false;
+                    if (btn) { btn.disabled = false; btn.innerHTML = btnHTML; }
+                    const wrong = ['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found', 'auth/invalid-login-credentials'];
+                    if (wrong.indexOf(error.code) !== -1) {
+                        alert('Email ya password galat hai.');
+                    } else if (error.code === 'auth/too-many-requests') {
+                        alert('Bahut zyada koshish ho gayi. Thodi der baad try karo.');
+                    } else if (error.code === 'auth/network-request-failed') {
+                        alert('Internet connection check karo.');
+                    } else {
+                        alert('Login failed: ' + error.message);
+                    }
                 });
         }
 
@@ -206,6 +221,17 @@
             document.getElementById('password').value = 'patient123';
         }
 
+        // Google / Facebook: profile Firestore me save karo, par max 1.5 second hi ruko
+        function saveSocialProfile(user) {
+            const save = db.collection('users').doc(user.uid).set({
+                firstName: user.displayName ? user.displayName.split(' ')[0] : '',
+                lastName: user.displayName ? user.displayName.split(' ').slice(1).join(' ') : '',
+                email: user.email
+            }, { merge: true }).catch((e) => console.error('Profile save failed:', e));
+            const wait = new Promise((resolve) => setTimeout(resolve, 1500));
+            return Promise.race([save, wait]);
+        }
+
         // Google Login
         function handleGoogleLogin() {
             const provider = new firebase.auth.GoogleAuthProvider();
@@ -213,16 +239,10 @@
             auth.signInWithPopup(provider)
                 .then((result) => {
                     // Agar naya user hai to Firestore me basic info save karein
-                    const user = result.user;
-                    return db.collection('users').doc(user.uid).set({
-                        firstName: user.displayName ? user.displayName.split(' ')[0] : '',
-                        lastName: user.displayName ? user.displayName.split(' ').slice(1).join(' ') : '',
-                        email: user.email,
-                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                    }, { merge: true });
+                    return saveSocialProfile(result.user);
                 })
                 .then(() => {
-                    window.location.href = 'dashboard.html';
+                    window.location.replace('dashboard.html');
                 })
                 .catch((error) => {
                     saving = false;
@@ -236,16 +256,10 @@
             saving = true;
             auth.signInWithPopup(provider)
                 .then((result) => {
-                    const user = result.user;
-                    return db.collection('users').doc(user.uid).set({
-                        firstName: user.displayName ? user.displayName.split(' ')[0] : '',
-                        lastName: user.displayName ? user.displayName.split(' ').slice(1).join(' ') : '',
-                        email: user.email,
-                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                    }, { merge: true });
+                    return saveSocialProfile(result.user);
                 })
                 .then(() => {
-                    window.location.href = 'dashboard.html';
+                    window.location.replace('dashboard.html');
                 })
                 .catch((error) => {
                     saving = false;
