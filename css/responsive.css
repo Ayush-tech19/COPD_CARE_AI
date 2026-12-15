@@ -74,17 +74,26 @@ img, video, canvas, iframe { max-width: 100%; }
   .app-main #messageInput { min-width: 0; }
 }
 
-/* Separate portrait photos for phones. If a mobile file is missing, the desktop photo shows. */
-@media (max-width: 640px) and (orientation: portrait) {
+/* Separate portrait photos for phones.
+   NOTE: file names below must match assets/images exactly (they really end in .jpg.jpg). */
+@media (max-width: 768px) and (orientation: portrait) {
   #home {
-    background-image: url('../assets/images/hero-bg-mobile.jpg'), url('../assets/images/hero-bg.jpg.png');
-    background-position: center bottom;
+    background-image: url('../assets/images/hero-bg-mobile.jpg.jpg'), url('../assets/images/hero-bg.jpg.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
   }
-  body.auth-page { background-image: none; }
+
+  /* iOS/Android ignore background-attachment: fixed on body, so draw the photo on a fixed layer instead */
+  body.auth-page { background-image: none !important; background-color: #0f172a; }
   body.auth-page::after {
     content: ''; position: fixed; inset: 0; z-index: -1;
-    background:
-      url('../assets/images/login-bg-mobile.jpg') center / cover no-repeat,
-      url('../assets/images/login-bg.jpg.jpeg') center / cover no-repeat;
+    background-color: #0f172a;
+    background-image:
+      url('../assets/images/login-bg-mobile.jpg.jpg'),
+      url('../assets/images/login-bg.jpg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
 }
