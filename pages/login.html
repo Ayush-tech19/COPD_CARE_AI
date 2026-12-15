@@ -162,6 +162,8 @@
             measurementId: "G-2VHWQ3FKTR"
         };
 
+        let saving = false;
+
         // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
@@ -207,6 +209,7 @@
         // Google Login
         function handleGoogleLogin() {
             const provider = new firebase.auth.GoogleAuthProvider();
+            saving = true;
             auth.signInWithPopup(provider)
                 .then((result) => {
                     // Agar naya user hai to Firestore me basic info save karein
@@ -222,6 +225,7 @@
                     window.location.href = 'dashboard.html';
                 })
                 .catch((error) => {
+                    saving = false;
                     alert('Google login failed: ' + error.message);
                 });
         }
@@ -229,6 +233,7 @@
         // Facebook Login (agar enable kiya ho)
         function handleFacebookLogin() {
             const provider = new firebase.auth.FacebookAuthProvider();
+            saving = true;
             auth.signInWithPopup(provider)
                 .then((result) => {
                     const user = result.user;
@@ -243,13 +248,14 @@
                     window.location.href = 'dashboard.html';
                 })
                 .catch((error) => {
+                    saving = false;
                     alert('Facebook login failed: ' + error.message);
                 });
         }
 
         // Agar user already logged in hai to direct dashboard bhej do
         auth.onAuthStateChanged((user) => {
-            if (user) {
+            if (user && !saving) {
                 window.location.href = 'dashboard.html';
             }
         });

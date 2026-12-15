@@ -180,6 +180,8 @@
             measurementId: "G-2VHWQ3FKTR"
         };
 
+        let saving = false;
+
         // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
@@ -209,6 +211,7 @@
             }
 
             // Create user with Firebase Authentication
+            saving = true;
             auth.createUserWithEmailAndPassword(email, password)
                 .then((userCredential) => {
                     const user = userCredential.user;
@@ -229,13 +232,14 @@
                     window.location.href = 'dashboard.html';
                 })
                 .catch((error) => {
+                    saving = false;
                     alert('Signup failed: ' + error.message);
                 });
         }
 
         // Agar user already logged in hai to direct dashboard bhej do
         auth.onAuthStateChanged((user) => {
-            if (user) {
+            if (user && !saving) {
                 window.location.href = 'dashboard.html';
             }
         });

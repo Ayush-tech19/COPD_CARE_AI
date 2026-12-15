@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify phone - COPD Care AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <main class="w-full max-w-sm bg-white rounded-2xl shadow-lg p-6">
+        <h1 class="text-2xl font-bold text-gray-800">Verify your phone</h1>
+        <p class="text-gray-600 mt-1 mb-5">We will send a 6-digit OTP to your mobile number.</p>
+
+        <form id="phoneForm">
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Mobile number</label>
+            <div class="flex gap-2">
+                <span class="px-3 py-3 bg-gray-100 rounded-lg text-gray-600">+91</span>
+                <input id="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required
+                       class="min-w-0 flex-1 px-4 py-3 border border-gray-300 rounded-lg">
+            </div>
+            <button id="sendBtn" class="w-full mt-4 bg-blue-600 text-white py-3 rounded-lg font-semibold disabled:opacity-50">Send OTP</button>
+        </form>
+
+        <form id="otpForm" class="hidden mt-5">
+            <label for="otp" class="block text-sm font-medium text-gray-700 mb-1">OTP</label>
+            <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg tracking-widest">
+            <button id="verifyBtn" class="w-full mt-4 bg-green-600 text-white py-3 rounded-lg font-semibold disabled:opacity-50">Verify OTP</button>
+        </form>
+
+        <p id="message" class="text-sm mt-4 text-red-600" role="alert"></p>
+        <div id="recaptcha"></div>
+        <button id="logoutBtn" type="button" class="mt-4 text-sm text-gray-500 underline">Use another account</button>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDbY_yYOIS0KiWOMXFoTKxqiflmDBNnyoE",
+            authDomain: "copd-care.firebaseapp.com",
+            projectId: "copd-care",
+            storageBucket: "copd-care.firebasestorage.app",
+            messagingSenderId: "761280732177",
+            appId: "1:761280732177:web:815ec4e7968f7969fb65b0",
+            measurementId: "G-2VHWQ3FKTR"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const $ = (id) => document.getElementById(id);
+        let confirmation, verifier, verifying = false;
+
+        const errors = {
+            'auth/credential-already-in-use': 'This number is already linked to another account.',
+            'auth/account-exists-with-different-credential': 'This number is already linked to another account.',
+            'auth/invalid-phone-number': 'Enter a valid 10-digit mobile number.',
+            'auth/invalid-verification-code': 'Wrong OTP. Please check and try again.',
+            'auth/code-expired': 'OTP expired. Please send a new one.',
+            'auth/too-many-requests': 'Too many attempts. Please try again later.',
+            'auth/billing-not-enabled': 'SMS is not enabled for this app yet.'
+        };
+        const show = (error) => { $('message').textContent = errors[error.code] || error.message; };
+
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) { location.href = 'login.html'; return; }
+            if (user.phoneNumber) { if (!verifying) location.href = 'dashboard.html'; return; }
+            try {
+                const doc = await db.collection('users').doc(user.uid).get();
+                if (doc.exists && !$('phone').value) $('phone').value = (doc.data().phone || '').replace(/\D/g, '').slice(-10);
+            } catch (error) { console.error(error); }
+        });
+
+        $('phoneForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            $('message').textContent = '';
+            $('sendBtn').disabled = true;
+            try {
+                if (!verifier) verifier = new firebase.auth.RecaptchaVerifier('recaptcha', { size: 'invisible' });
+                confirmation = await auth.currentUser.linkWithPhoneNumber('+91' + $('phone').value, verifier);
+                $('otpForm').classList.remove('hidden');
+                $('sendBtn').textContent = 'Resend OTP';
+                $('otp').focus();
+            } catch (error) {
+                show(error);
+                if (verifier) { verifier.clear(); verifier = null; $('recaptcha').innerHTML = ''; }
+            }
+            // wait before the next SMS can be requested
+            setTimeout(() => { $('sendBtn').disabled = false; }, 30000);
+        });
+
+        $('otpForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            $('message').textContent = '';
+            $('verifyBtn').disabled = true;
+            verifying = true;
+            try {
+                const { user } = await confirmation.confirm($('otp').value);
+                await user.getIdToken(true);
+                await db.collection('users').doc(user.uid)
+                    .set({ phone: user.phoneNumber }, { merge: true })
+                    .catch((error) => console.error(error));
+                location.href = 'dashboard.html';
+            } catch (error) {
+                verifying = false;
+                show(error);
+                $('verifyBtn').disabled = false;
+            }
+        });
+
+        $('logoutBtn').addEventListener('click', async () => {
+            localStorage.removeItem('firebaseLoggedIn');
+            localStorage.removeItem('user');
+            await auth.signOut();
+        });
+    </script>
+</body>
+</html>

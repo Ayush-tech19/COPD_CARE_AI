@@ -431,6 +431,11 @@
 
         // Check authentication state
         auth.onAuthStateChanged((user) => {
+            if (user && !user.phoneNumber) {
+                localStorage.removeItem('firebaseLoggedIn');
+                window.location.href = 'verify-phone.html';
+                return;
+            }
             if (user) {
                 const nameParts = (user.displayName || '').trim().split(' ');
                 const fallbackFirst = nameParts[0] || (user.email ? user.email.split('@')[0] : 'User');
