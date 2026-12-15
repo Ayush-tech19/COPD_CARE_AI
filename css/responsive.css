@@ -97,3 +97,39 @@ img, video, canvas, iframe { max-width: 100%; }
     background-repeat: no-repeat;
   }
 }
+
+/* ===== Login / Signup responsive (desktop 1024px+ unchanged) ===== */
+@media (max-width: 1023px) {
+  /* tablets: card in the centre instead of pushed to the left */
+  body.auth-page { justify-content: center !important; padding: 1rem !important; min-height: 100vh; min-height: 100dvh; }
+  body.auth-page > .w-full { width: 100%; margin: 0 auto; }
+}
+
+@media (max-width: 640px) {
+  body.auth-page { padding: .75rem !important; }
+  body.auth-page .glass-card { padding: 1.25rem !important; border-radius: 1rem; }
+  body.auth-page > .w-full > .text-center { margin-bottom: 1.25rem; }
+  body.auth-page h2 { font-size: 1.5rem !important; line-height: 2rem !important; }
+  body.auth-page .glass-card > p { margin-bottom: 1.25rem !important; font-size: .9rem; }
+
+  /* tighter spacing between fields */
+  body.auth-page form .mb-6 { margin-bottom: 1rem !important; }
+  body.auth-page form .grid { gap: 1rem !important; }
+  body.auth-page form .grid > * { min-width: 0; }
+  body.auth-page form input,
+  body.auth-page form select { padding-top: .7rem; padding-bottom: .7rem; }
+
+  /* remember me / forgot password wraps instead of overflowing */
+  body.auth-page form .flex.justify-between { flex-wrap: wrap; gap: .5rem; }
+
+  /* demo credentials box */
+  body.auth-page form .bg-blue-50 { padding: .75rem; overflow-wrap: anywhere; }
+
+  /* Google / Facebook buttons */
+  body.auth-page .grid-cols-2 { gap: .75rem !important; }
+  body.auth-page .grid-cols-2 > button { padding: .6rem .5rem; font-size: .9rem; }
+}
+
+@media (max-width: 360px) {
+  body.auth-page .grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
+}
