@@ -1,0 +1,75 @@
+/* Phone and tablet layout. Desktop (1024px+) is unchanged. */
+.menu-btn, .menu-backdrop { display: none; }
+img, video, canvas, iframe { max-width: 100%; }
+
+@media (max-width: 1023px) {
+  html, body { overflow-x: hidden; }
+
+  /* App pages: sidebar becomes a slide-in drawer */
+  body .app-shell { display: block !important; height: auto !important; min-height: 100vh; }
+  body .app-shell > .app-side {
+    position: fixed !important; top: 0; bottom: 0; left: 0; height: 100% !important;
+    width: 17rem !important; max-width: 85vw; z-index: 1000; background: #fff;
+    display: flex; flex-direction: column; overflow-y: auto;
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform .25s ease, visibility .25s;
+  }
+  body.nav-open .app-shell > .app-side { transform: none; visibility: visible; }
+  body .app-side > * { flex-shrink: 0; }
+  body .app-side > .absolute { position: static !important; width: 100% !important; margin-top: auto; }
+  body .app-side span { display: inline !important; }
+  body .app-side .user-info { display: block !important; }
+  body .app-shell > .app-main {
+    margin-left: 0 !important; width: 100%; min-width: 0;
+    padding: 4.5rem 1rem 1.5rem !important; overflow: visible !important;
+  }
+
+  .menu-btn {
+    display: flex; position: fixed; top: .75rem; left: .75rem; z-index: 1001;
+    width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center;
+    border: 0; border-radius: .75rem; background: #2563eb; color: #fff;
+    font-size: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,.2);
+  }
+  body.nav-open .menu-btn { left: auto; right: .75rem; }
+  body.nav-open .menu-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 999; background: rgba(15,23,42,.5);
+  }
+
+  .app-main table { display: block; max-width: 100%; overflow-x: auto; }
+  .app-main .grid > * { min-width: 0; }
+  /* 16px stops iPhone from zooming into inputs */
+  input, select, textarea { font-size: 16px !important; max-width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .app-main { overflow-wrap: anywhere; }
+  /* header rows, button rows and tab rows wrap instead of overflowing */
+  .app-main .flex.justify-between,
+  .app-main .flex.space-x-2, .app-main .flex.space-x-3,
+  .app-main .flex.space-x-4, .app-main .flex.space-x-6 { flex-wrap: wrap; gap: .75rem; }
+  body .app-main .grid.grid-cols-4, body .app-main .grid.grid-cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body .app-main .grid.grid-cols-3 { grid-template-columns: minmax(0, 1fr); }
+  body .app-main .col-span-3 { grid-column: 1 / -1; }
+  .app-main .p-8 { padding: 1.25rem !important; }
+  .app-main .p-6 { padding: 1rem !important; }
+  .app-main .text-4xl { font-size: 1.75rem !important; line-height: 2.25rem !important; }
+  .app-main .text-3xl { font-size: 1.5rem !important; line-height: 2rem !important; }
+
+  /* Landing page */
+  #home h1 { font-size: 2.25rem !important; line-height: 1.15 !important; }
+  #home .grid-cols-3 { gap: 1rem; }
+  #home a.px-8 { width: 100%; text-align: center; }
+
+  /* diet plan: tabs scroll sideways, meal card gets the full width */
+  .app-main .tab-button { flex: 0 0 auto; white-space: nowrap; }
+  .app-main .flex.items-start.justify-between > .flex-1 { flex-basis: 100%; }
+  .app-main h3 + span { white-space: nowrap; }
+
+  /* chat: enough height to read the messages */
+  .app-main :has(> #chatMessages) { height: 75vh !important; }
+  .app-main #chatMessages { min-height: 0; }
+  .app-main div:has(> .quick-reply) { flex-wrap: nowrap; overflow-x: auto; }
+  .app-main .quick-reply { flex: 0 0 auto; }
+  .app-main div:has(> #messageInput) { flex-wrap: nowrap; }
+  .app-main #messageInput { min-width: 0; }
+}
