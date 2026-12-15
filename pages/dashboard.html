@@ -57,11 +57,11 @@
                 
                 <!-- User Info -->
                 <div class="flex items-center space-x-3 mb-6 p-3 bg-gray-50 rounded-lg">
-                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold" id="userInitials">
                         BG
                     </div>
                     <div>
-                        <div class="font-semibold" id="userName">Bharat Goswami</div>
+                        <div class="font-semibold" id="userName">Loading...</div>
                         <div class="text-xs text-gray-500">Patient</div>
                     </div>
                 </div>
@@ -108,7 +108,7 @@
         <div class="flex-1 ml-64 p-8">
             <!-- Top Bar -->
             <div class="flex justify-between items-center mb-8">
-                <h1 class="text-3xl font-bold text-gray-800">Welcome back, <span id="welcomeName">Bharat</span></h1>
+                <h1 class="text-3xl font-bold text-gray-800">Welcome back, <span id="welcomeName">Loading...</span></h1>
                 
                 <div class="flex items-center space-x-4">
                     <!-- Weather -->
@@ -245,38 +245,40 @@
                     </div>
                     
                     <!-- Breathing Exercises -->
-                    <h2 class="text-xl font-bold text-gray-800 mb-6">Breathing Exercises</h2>
                     <div class="bg-white rounded-xl p-6 shadow-sm">
-                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                            <div class="flex items-center space-x-4">
-                                <i class="fas fa-lungs text-2xl text-blue-600"></i>
-                                <div>
-                                    <h3 class="font-semibold">Pursed Lip Breathing</h3>
-                                    <p class="text-sm text-gray-600">Slowly through pursed lips</p>
+                        <h2 class="text-xl font-bold text-gray-800 mb-6">Breathing Exercises</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <i class="fas fa-lungs text-2xl text-blue-600"></i>
+                                    <div>
+                                        <h3 class="font-semibold">Pursed Lip Breathing</h3>
+                                        <p class="text-sm text-gray-600">Slowly through pursed lips</p>
+                                    </div>
                                 </div>
+                                <a href="https://youtu.be/2utkaRhutJY" target="_blank" class="text-blue-600 hover:text-blue-700">
+                                    <i class="fas fa-play-circle text-2xl"></i>
+                                </a>
                             </div>
-                            <a href="https://youtu.be/2utkaRhutJY" target="_blank" class="text-blue-600 hover:text-blue-700">
-                                <i class="fas fa-play-circle text-2xl"></i>
-                            </a>
+                            
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <i class="fas fa-lungs text-2xl text-green-600"></i>
+                                    <div>
+                                        <h3 class="font-semibold">Diaphragmatic Breathing</h3>
+                                        <p class="text-sm text-gray-600">Breathe deeply using your diaphragm</p>
+                                    </div>
+                                </div>
+                                <a href="https://youtu.be/kgTL5G1ibIo" target="_blank" class="text-green-600 hover:text-green-700">
+                                    <i class="fas fa-play-circle text-2xl"></i>
+                                </a>
+                            </div>
                         </div>
                         
-                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                            <div class="flex items-center space-x-4">
-                                <i class="fas fa-lungs text-2xl text-green-600"></i>
-                                <div>
-                                    <h3 class="font-semibold">Diaphragmatic Breathing</h3>
-                                    <p class="text-sm text-gray-600">Breathe deeply using your diaphragm</p>
-                                </div>
-                            </div>
-                            <a href="https://youtu.be/kgTL5G1ibIo" target="_blank" class="text-green-600 hover:text-green-700">
-                                <i class="fas fa-play-circle text-2xl"></i>
-                            </a>
-                        </div>
+                        <a href="https://www.youtube.com/results?search_query=breathing+exercises" target="_blank" class="text-blue-600 text-sm font-semibold mt-4 inline-block">
+                            Watch Tutorials →
+                        </a>
                     </div>
-                    
-                    <a href="https://www.youtube.com/results?search_query=breathing+exercises" target="_blank" class="text-blue-600 text-sm font-semibold mt-4 inline-block">
-                        Watch Tutorials →
-                    </a>
                 </div>
                 
                 <!-- Right Column -->
@@ -292,12 +294,13 @@
                                         <i class="fas fa-user-md text-blue-600"></i>
                                     </div>
                                     <div>
-                                        <div class="font-semibold">Dr. Ashima Madan</div>
-                                        <div class="text-xs text-gray-500">General Physician</div>
-                                        <div class="text-xs text-gray-500">23 Years Experience Overall</div>
+                                        <div class="font-semibold">Dr. Bharat Goswami</div>
+                                        <div class="text-xs text-gray-500">Pulmonologist</div>
                                     </div>
                                 </div>
-                                
+                                <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">
+                                    Book
+                                </button>
                             </div>
                             
                             <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
@@ -306,12 +309,13 @@
                                         <i class="fas fa-user-md text-green-600"></i>
                                     </div>
                                     <div>
-                                        <div class="font-semibold">Dr. Kunal Mittal</div>
-                                        <div class="text-xs text-gray-500">MBBS, DNB - Family Medicine General Physician,Family Physician,General Practitioner</div>
-                                        <div class="text-xs text-gray-500">14 Years Experience Overall  (6 years as specialist)</div>
+                                        <div class="font-semibold">Dr. Khaka Whikantur</div>
+                                        <div class="text-xs text-gray-500">Chest Physician</div>
                                     </div>
                                 </div>
-                                
+                                <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">
+                                    Book
+                                </button>
                             </div>
                             
                             <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
@@ -320,12 +324,13 @@
                                         <i class="fas fa-user-md text-purple-600"></i>
                                     </div>
                                     <div>
-                                        <div class="font-semibold">Dr. R.P Sharma</div>
-                                        <div class="text-xs text-gray-500">MS - General Surgery, MBBS General Physician,General Practitioner</div>
-                                        <div class="text-xs text-gray-500">48 Years Experience Overall</div>
+                                        <div class="font-semibold">Dr. Aurat Goswami</div>
+                                        <div class="text-xs text-gray-500">Respiratory Specialist</div>
                                     </div>
                                 </div>
-                                
+                                <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">
+                                    Book
+                                </button>
                             </div>
                         </div>
                         
@@ -344,7 +349,7 @@
                         <div class="bg-gray-50 rounded-lg p-4 h-40 overflow-y-auto mb-4">
                             <div class="mb-3">
                                 <div class="bg-blue-100 text-blue-800 p-3 rounded-lg inline-block max-w-xs">
-                                    Hi Bharat, your risk level is Mild (72%)
+                                    Hi <span id="chatName">User</span>, your risk level is Mild (72%)
                                 </div>
                                 <div class="text-xs text-gray-500 mt-1">AI Agent • Just now</div>
                             </div>
@@ -382,46 +387,87 @@
         </div>
     </div>
     
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
     <script>
-        // ✅ Handle Google Login Redirect (Agar URL mein access_token ho)
-        if (window.location.hash.includes('access_token')) {
-            // Demo user create karo (as token verify nahi kar rahe)
-            const googleUser = {
-                firstName: 'Bharat',
-                lastName: 'Goswami',
-                email: 'google-user@example.com',
+        // 🔥 Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCK43a0Wj0utr4PD6NAUkkDzYnwsfUkIxU",
+            authDomain: "copd-auth-prabhat.firebaseapp.com",
+            projectId: "copd-auth-prabhat",
+            storageBucket: "copd-auth-prabhat.firebasestorage.app",
+            messagingSenderId: "917223304237",
+            appId: "1:917223304237:web:eded4d4523b247d2259ca4",
+            measurementId: "G-GEBVGW5E27"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Helper to apply user info to UI and localStorage
+        function applyUserProfile(firstName, lastName, email, uid) {
+            const safeFirst = firstName || (email ? email.split('@')[0] : 'User');
+            const safeLast = lastName || '';
+            const fullName = (safeFirst + ' ' + safeLast).trim();
+            document.getElementById('userName').innerText = fullName || email || 'User';
+            document.getElementById('welcomeName').innerText = safeFirst;
+            document.getElementById('chatName').innerText = safeFirst;
+            const initials = (safeFirst.charAt(0) + (safeLast.charAt(0) || '')).toUpperCase();
+            document.getElementById('userInitials').innerText = initials || 'U';
+            localStorage.setItem('firebaseLoggedIn', 'true');
+            localStorage.setItem('user', JSON.stringify({
+                firstName: safeFirst,
+                lastName: safeLast,
+                email: email || '',
+                uid: uid || '',
                 isLoggedIn: true
-            };
-            localStorage.setItem('user', JSON.stringify(googleUser));
-            // URL se hash hata do taaki reload par dubara na ho
-            window.history.replaceState({}, document.title, window.location.pathname);
+            }));
         }
 
-        // ✅ Load user data
-        const userString = localStorage.getItem('user');
-        const user = JSON.parse(userString);
+        // Check authentication state
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                const nameParts = (user.displayName || '').trim().split(' ');
+                const fallbackFirst = nameParts[0] || (user.email ? user.email.split('@')[0] : 'User');
+                const fallbackLast = nameParts.slice(1).join(' ') || '';
+                applyUserProfile(fallbackFirst, fallbackLast, user.email, user.uid);
 
-        if (!user || !user.isLoggedIn) {
-            // Agar user nahi hai to login page par bhejo
-            window.location.href = 'login.html';
-        } else {
-            // ✅ Agar firstName/lastName missing hain to fallback use karo
-            const firstName = user.firstName || 'Bharat';
-            const lastName = user.lastName || 'Goswami';
-            
-            const userNameEl = document.getElementById('userName');
-            const welcomeNameEl = document.getElementById('welcomeName');
-            
-            if (userNameEl) userNameEl.textContent = firstName + ' ' + lastName;
-            if (welcomeNameEl) welcomeNameEl.textContent = firstName;
-        }
+                // User is logged in, fetch data from Firestore
+                db.collection('users').doc(user.uid).get()
+                    .then((doc) => {
+                        if (doc.exists) {
+                            const data = doc.data();
+                            applyUserProfile(data.firstName || fallbackFirst, data.lastName || fallbackLast, user.email, user.uid);
+                        }
+                    })
+                    .catch((error) => {
+                        console.error('Error fetching user data:', error);
+                    });
+            } else {
+                // No user logged in, redirect to login
+                localStorage.removeItem('firebaseLoggedIn');
+                localStorage.removeItem('user');
+                window.location.href = 'login.html';
+            }
+        });
 
+        // Logout function
         function logout() {
-            localStorage.clear();  // Saare data saaf karo
-            window.location.href = 'login.html';
+            localStorage.removeItem('firebaseLoggedIn');
+            localStorage.removeItem('user');
+            auth.signOut().then(() => {
+                window.location.href = '../index.html';
+            }).catch((error) => {
+                alert('Logout failed: ' + error.message);
+            });
         }
 
-        const emergencyNumber = "102";
+        // Emergency call
+        const emergencyNumber = "102";  // या "102" एम्बुलेंस के लिए
         function confirmEmergencyCall() {
             if (confirm(`Are you sure you want to call emergency services (${emergencyNumber})?`)) {
                 window.location.href = `tel:${emergencyNumber}`;

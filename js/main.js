@@ -302,6 +302,9 @@ function isLoggedIn() {
  * Require authentication - redirect to login if not authenticated
  */
 function requireAuth() {
+    if (localStorage.getItem('firebaseLoggedIn') === 'true') {
+        return true;
+    }
     if (!isLoggedIn()) {
         window.location.href = '/pages/login.html';
         return false;

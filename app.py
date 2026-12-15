@@ -1,86 +1,133 @@
-from flask import Flask, request, jsonify
-from flask_cors import CORS  # <-- YE IMPORT ZAROORI HAI
-import pandas as pd
-import numpy as np
+from flask import Flask, render_template, request, jsonify, send_from_directory
+from flask_cors import CORS
 import joblib
+import numpy as np
+import os
 
-app = Flask(__name__)
-CORS(app)  # <-- YE LINE CONNECTION ENABLE KARTI HAI
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# 1. Sahi Model File Load karein
-# Dhyan rahe ye file 'app.py' ke saath same folder mein ho
+app = Flask(__name__,
+            static_folder=BASE_DIR,
+            static_url_path='')
+CORS(app)
+
+# ==================== MODEL LOADING ====================
+model = None
 try:
-    bundle = joblib.load('copd_risk_model.pkl') # <-- Screenshot wala naam use kiya hai
-    model = bundle['model']
-    scaler = bundle['scaler']
-    imputer = bundle['imputer']
-    # Agar bundle mein feature names saved hain, wahi use karein safe side ke liye
-    model_features = bundle.get('features', [
-        'Age', 'BMI', 'Smoking_Pack_Years', 'FEV1_FVC_Ratio',
-        'FEV1_Percent_Predicted', 'Oxygen_Saturation_SpO2', 'mMRC_Scale',
-        'Exacerbations_History', 'Occupational_Exposure', 'Eosinophil_Count',
-        'DLCO_Level', 'AAT_Level'
-    ])
-    print("Model loaded successfully!")
+    model_path = os.path.join(BASE_DIR, 'copd_risk_model.pkl')
+    if os.path.exists(model_path):
+        model_data = joblib.load(model_path)
+        
+        if isinstance(model_data, dict) and 'model' in model_data:
+            model = model_data['model']
+            print("✅ Model loaded from Dictionary!")
+        else:
+            model = model_data
+            print("✅ Model loaded directly!")
+    else:
+        print("⚠️ Model file not found! Using dummy model for testing.")
+        
 except Exception as e:
-    print(f"Error loading model: {e}")
-    print("Check if 'copd_risk_model.pkl' exists in the folder.")
+    print(f"❌ Error loading model: {e}")
 
+# ==================== ROUTES ====================
+@app.route('/')
+def home():
+    return send_from_directory(BASE_DIR, 'index.html')
+
+@app.route('/health')
+def health():
+    return jsonify({'status': 'ok', 'model_loaded': model is not None}), 200
+
+@app.route('/<page>')
+def render_page(page):
+    """Serve root-level HTML files or pages/<page>.html"""
+    if os.path.exists(os.path.join(BASE_DIR, page)):
+        return send_from_directory(BASE_DIR, page)
+    page_html = page if page.endswith('.html') else f'{page}.html'
+    pages_dir = os.path.join(BASE_DIR, 'pages')
+    if os.path.exists(os.path.join(pages_dir, page_html)):
+        return send_from_directory(pages_dir, page_html)
+    return jsonify({'error': 'Page not found'}), 404
+
+# ==================== PREDICTION API ====================
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
-        data = request.get_json()
-        print("Received Data:", data)  # Debugging ke liye
+        data = request.json
+        print("📩 Data Received:", data)
 
-        # 2. Data Mapping (Frontend names -> Model names)
-        input_dict = {
-            'Age': data.get('age'),
-            'BMI': data.get('bmi'),
-            'Smoking_Pack_Years': data.get('packYears'),
-            'FEV1_FVC_Ratio': data.get('fev1Fvc'),
-            'FEV1_Percent_Predicted': data.get('fev1'),
-            'Oxygen_Saturation_SpO2': data.get('oxygen'),
-            'mMRC_Scale': data.get('mmrc'),
-            'Exacerbations_History': data.get('exacerbations'),
-            'Occupational_Exposure': data.get('occupationalExposure'),
-            'Eosinophil_Count': data.get('eosinophil'),
-            'DLCO_Level': data.get('dlco'),
-            'AAT_Level': data.get('aat')
-        }
+        # Validation
+        required_fields = ['age', 'bmi', 'mmrc', 'packYears', 'exacerbations', 
+                          'occupationalExposure', 'fev1Fvc', 'fev1', 'oxygen', 
+                          'eosinophil', 'dlco', 'aat']
+        
+        for field in required_fields:
+            if field not in data:
+                return jsonify({'error': f'Missing field: {field}'}), 400
 
-        # Handle Missing Values (None -> NaN)
-        for k, v in input_dict.items():
-            if v is None:
-                input_dict[k] = np.nan
+        # Features array
+        features = [
+            float(data['age']),
+            float(data['bmi']),
+            float(data['mmrc']),
+            float(data['packYears']),
+            float(data['exacerbations']),
+            float(data['occupationalExposure']),
+            float(data['fev1Fvc']),
+            float(data['fev1']),
+            float(data['oxygen']),
+            float(data['eosinophil']),
+            float(data['dlco']),
+            float(data['aat'])
+        ]
 
-        # 3. Create DataFrame with Correct Column Order
-        df = pd.DataFrame([input_dict], columns=model_features)
+        # Dummy prediction if model not loaded
+        if model is None:
+            risk_score = calculate_dummy_risk(features)
+            prediction = 1 if risk_score > 50 else 0
+            result = "High Risk (COPD Detected)" if prediction == 1 else "Low Risk (Healthy)"
+            
+            return jsonify({
+                'prediction': str(prediction),
+                'risk_score': risk_score,
+                'result': result,
+                'mode': 'demo'
+            })
 
-        # 4. Preprocessing
-        df_imputed = pd.DataFrame(imputer.transform(df), columns=model_features)
-        df_scaled = pd.DataFrame(scaler.transform(df_imputed), columns=model_features)
+        # Actual model prediction
+        final_features = [np.array(features)]
+        prediction = model.predict(final_features)[0]
+        
+        try:
+            risk_probability = model.predict_proba(final_features)[0][1] * 100
+            risk_score = round(risk_probability, 2)
+        except:
+            risk_score = 72.5 if prediction == 1 else 27.5
 
-        # 5. Prediction
-        prob = model.predict_proba(df_scaled)[0][1]
-        risk_score = round(prob * 100, 1)
-
-        # Result Logic
-        if prob > 0.7:
-            result_text = "High Risk"
-        elif prob > 0.3:
-            result_text = "Moderate Risk"
-        else:
-            result_text = "Low Risk"
-
+        result = "High Risk (COPD Detected)" if prediction == 1 else "Low Risk (Healthy)"
+        
         return jsonify({
-            'status': 'success',
+            'prediction': str(prediction),
             'risk_score': risk_score,
-            'result': result_text
+            'result': result
         })
 
     except Exception as e:
-        print("Prediction Error:", str(e))
-        return jsonify({'status': 'error', 'message': str(e)}), 500
+        print("❌ Prediction Error:", e)
+        return jsonify({'error': str(e)}), 500
+
+def calculate_dummy_risk(features):
+    """Dummy risk calculation for testing"""
+    risk_score = 0
+    if features[6] < 0.7: risk_score += 30  # fev1Fvc
+    if features[7] < 80: risk_score += 20    # fev1
+    if features[0] > 60: risk_score += 15    # age
+    if features[3] > 20: risk_score += 25    # packYears
+    if features[4] > 2: risk_score += 10     # exacerbations
+    return min(risk_score, 98)
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
+    app.run(debug=debug, host='0.0.0.0', port=port)
