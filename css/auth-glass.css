@@ -1,0 +1,81 @@
+/* Glass (transparent + blur) card for login.html and signup.html */
+.glass-card {
+  background: rgba(255, 255, 255, 0.12) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35) !important;
+  color: #fff;
+}
+
+/* Headings, labels, normal text */
+.glass-card h2,
+.glass-card .text-gray-800,
+.glass-card .text-gray-700 { color: #fff !important; }
+.glass-card .text-gray-600,
+.glass-card .text-gray-500 { color: rgba(255, 255, 255, 0.82) !important; }
+
+/* Links */
+.glass-card a.text-blue-600,
+.glass-card .text-blue-600 { color: #93c5fd !important; }
+.glass-card a.text-blue-600:hover { color: #bfdbfe !important; }
+
+/* Input icons and eye button */
+.glass-card .text-gray-400 { color: rgba(255, 255, 255, 0.7) !important; }
+
+/* Input / select boxes: dark glass, white typed text */
+.glass-card input:not([type="checkbox"]),
+.glass-card select,
+.glass-card textarea {
+  background: rgba(0, 0, 0, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  color: #fff !important;
+  caret-color: #fff;
+}
+.glass-card input::placeholder,
+.glass-card textarea::placeholder { color: rgba(255, 255, 255, 0.6) !important; }
+.glass-card input:not([type="checkbox"]):focus,
+.glass-card select:focus,
+.glass-card textarea:focus {
+  background: rgba(0, 0, 0, 0.38) !important;
+  border-color: #93c5fd !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.35) !important;
+}
+/* dropdown list stays readable */
+.glass-card select option { color: #111827; background: #fff; }
+
+/* Browser autofill would turn the box white: keep it dark with white text */
+.glass-card input:-webkit-autofill,
+.glass-card input:-webkit-autofill:hover,
+.glass-card input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff !important;
+  -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.85) inset !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Demo credentials box (login) */
+.glass-card .bg-blue-50 {
+  background: rgba(59, 130, 246, 0.22) !important;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+}
+.glass-card .text-blue-800 { color: #fff !important; }
+.glass-card .text-blue-700 { color: #bfdbfe !important; }
+.glass-card .text-blue-600 { color: #dbeafe; }
+
+/* "Or continue with" label sitting on the divider line */
+.glass-card .border-gray-300 { border-color: rgba(255, 255, 255, 0.35) !important; }
+.glass-card span.bg-white {
+  background: rgba(15, 23, 42, 0.65) !important;
+  color: #fff !important;
+  border-radius: 9999px;
+}
+
+/* Google / Facebook buttons */
+.glass-card button.border {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: #fff;
+}
+.glass-card button.border:hover { background: rgba(255, 255, 255, 0.22) !important; }
+.glass-card .fa-facebook { color: #60a5fa !important; }
