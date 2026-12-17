@@ -3,28 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> PulmoTech - Advanced Lung Health AI | Technovation 2026</title>
-    
+    <title>PulmoTech - Advanced Lung Health AI | Technovation 2026</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
-    
+
     <style>
         * {
             font-family: 'Inter', sans-serif;
         }
-        
+
         :root {
             --primary: #2563eb;
             --primary-dark: #1d4ed8;
@@ -35,29 +35,29 @@
             --dark: #1f2937;
             --light: #f3f4f6;
         }
-        
+
         .gradient-bg {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
-        
+
         .glass-effect {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
-        
+
         .hover-scale {
             transition: transform 0.3s ease;
         }
-        
+
         .hover-scale:hover {
             transform: scale(1.05);
         }
-        
+
         .animate-pulse-slow {
             animation: pulse 3s infinite;
         }
-        
+
         @keyframes pulse {
             0%, 100% { opacity: 1; }
             50% { opacity: 0.8; }
@@ -81,7 +81,7 @@
                         <span class="text-sm font-medium text-blue-600 block">AI</span>
                     </div>
                 </div>
-                
+
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="#home" class="text-gray-600 hover:text-blue-600 transition">Home</a>
@@ -89,7 +89,7 @@
                     <a href="#about" class="text-gray-600 hover:text-blue-600 transition">About</a>
                     <a href="#contact" class="text-gray-600 hover:text-blue-600 transition">Contact</a>
                 </div>
-                
+
                 <!-- Auth Buttons -->
                 <div class="hidden md:flex items-center space-x-4">
                     <a href="pages/login.html" class="text-gray-600 hover:text-blue-600 transition font-medium">
@@ -99,13 +99,13 @@
                         Sign Up Free
                     </a>
                 </div>
-                
+
                 <!-- Mobile Menu Button -->
                 <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
-            
+
             <!-- Mobile Menu -->
             <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4">
                 <a href="#home" class="block py-2 text-gray-600 hover:text-blue-600">Home</a>
@@ -129,9 +129,9 @@
                         PulmoTech<br>Predictive COPD Analytics Platform
                     </h1>
                     <p class="text-xl text-white/90 mb-8">
-                        Your Personal Respiratory Guardian: AI Prediction | Custom Diet | Instant Care.
+                        Your Personal Respiratory Guardian: AI Prediction | Pulmonologist Search | Instant Care.
                     </p>
-                    
+
                     <div class="flex flex-wrap gap-4">
                         <a href="pages/signup.html" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:shadow-xl transition hover-scale">
                             <i class="fas fa-rocket mr-2"></i>Get Started Free
@@ -140,7 +140,7 @@
                             <i class="fas fa-play-circle mr-2"></i>Watch Demo
                         </a>
                     </div>
-                    
+
                     <!-- Stats -->
                     <div class="grid grid-cols-3 gap-6 mt-12">
                         <div>
@@ -153,7 +153,6 @@
                         </div>
                     </div>
                 </div>
-                
             </div>
         </div>
     </section>
@@ -166,7 +165,7 @@
                 <h2 class="text-4xl font-bold text-gray-800 mt-2 mb-4">Complete COPD Care Platform</h2>
                 <p class="text-xl text-gray-600">Everything you need to manage your respiratory health in one place</p>
             </div>
-            
+
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Feature 1: AI Prediction -->
                 <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="100">
@@ -179,21 +178,9 @@
                         Try Now <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
-                
-                <!-- Feature 2: Diet Plans -->
+
+                <!-- Feature 2: Doctor Search -->
                 <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mb-6">
-                        <i class="fas fa-utensils text-3xl text-green-600"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3">Personalized Diet Plans</h3>
-                    <p class="text-gray-600 mb-4">Customized meal plans based on your risk level with nutritional tracking.</p>
-                    <a href="pages/diet-plan.html" class="text-green-600 font-semibold hover:text-green-700">
-                        View Plans <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
-                
-                <!-- Feature 3: Doctor Search -->
-                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="300">
                     <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
                         <i class="fas fa-map-marked-alt text-3xl text-purple-600"></i>
                     </div>
@@ -203,9 +190,9 @@
                         Search Now <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
-                
-                <!-- Feature 4: WhatsApp Agent -->
-                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="400">
+
+                <!-- Feature 3: WhatsApp Agent -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="300">
                     <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mb-6">
                         <i class="fab fa-whatsapp text-3xl text-green-600"></i>
                     </div>
@@ -215,9 +202,9 @@
                         Connect <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
-                
-                <!-- Feature 5: Dashboard -->
-                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="500">
+
+                <!-- Feature 4: Dashboard -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="400">
                     <div class="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mb-6">
                         <i class="fas fa-chart-line text-3xl text-orange-600"></i>
                     </div>
@@ -227,15 +214,15 @@
                         View Demo <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
-                
-                <!-- Feature 6: Emergency -->
-                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="600">
+
+                <!-- Feature 5: Emergency -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition" data-aos="fade-up" data-aos-delay="500">
                     <div class="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center mb-6">
                         <i class="fas fa-ambulance text-3xl text-red-600"></i>
                     </div>
                     <h3 class="text-2xl font-bold mb-3">Emergency Support</h3>
                     <p class="text-gray-600 mb-4">Quick access to emergency services and immediate doctor contact.</p>
-                    <a href="#emergency" class="text-red-600 font-semibold hover:text-red-700">
+                    <a href="pages/dashboard.html" class="text-red-600 font-semibold hover:text-red-700">
                         Learn More <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
@@ -244,30 +231,30 @@
     </section>
 
     <!-- How It Works -->
-    <section class="py-20 bg-gray-50">
+    <section id="about" class="py-20 bg-gray-50">
         <div class="container mx-auto px-6">
             <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
                 <h2 class="text-4xl font-bold text-gray-800 mb-4">How It Works</h2>
                 <p class="text-xl text-gray-600">Three simple steps to better respiratory health</p>
             </div>
-            
+
             <div class="grid md:grid-cols-3 gap-8">
                 <div class="text-center" data-aos="fade-up" data-aos-delay="100">
                     <div class="w-20 h-20 bg-blue-600 text-white rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">1</div>
                     <h3 class="text-2xl font-bold mb-3">Sign Up & Login</h3>
                     <p class="text-gray-600">Create your free account and complete your health profile</p>
                 </div>
-                
+
                 <div class="text-center" data-aos="fade-up" data-aos-delay="200">
                     <div class="w-20 h-20 bg-blue-600 text-white rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">2</div>
                     <h3 class="text-2xl font-bold mb-3">Get Risk Assessment</h3>
                     <p class="text-gray-600">Fill in your details for accurate AI-powered prediction</p>
                 </div>
-                
+
                 <div class="text-center" data-aos="fade-up" data-aos-delay="300">
                     <div class="w-20 h-20 bg-blue-600 text-white rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">3</div>
                     <h3 class="text-2xl font-bold mb-3">Take Action</h3>
-                    <p class="text-gray-600">Get personalized diet plan and connect with specialists</p>
+                    <p class="text-gray-600">Review your AI risk report and connect with nearby specialists</p>
                 </div>
             </div>
         </div>
@@ -280,7 +267,7 @@
                 <h2 class="text-4xl font-bold text-gray-800 mb-4">What Our Users Say</h2>
                 <p class="text-xl text-gray-600">Trusted by thousands of patients across India</p>
             </div>
-            
+
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div class="bg-gray-50 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="100">
                     <div class="flex text-yellow-400 mb-4">
@@ -295,12 +282,12 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="bg-gray-50 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="200">
                     <div class="flex text-yellow-400 mb-4">
                         <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
-                    <p class="text-gray-700 mb-6">"Found the best pulmonologist in my area through this platform. The diet plans are very helpful!"</p>
+                    <p class="text-gray-700 mb-6">"Found the best pulmonologist in my area through this platform. The risk check and booking process are very helpful!"</p>
                     <div class="flex items-center">
                         <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-xl">SV</div>
                         <div class="ml-4">
@@ -309,7 +296,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="bg-gray-50 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="300">
                     <div class="flex text-yellow-400 mb-4">
                         <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
@@ -339,7 +326,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12">
+    <footer id="contact" class="bg-gray-900 text-white py-12">
         <div class="container mx-auto px-6">
             <div class="grid md:grid-cols-4 gap-8">
                 <div>
@@ -354,28 +341,27 @@
                     </div>
                     <p class="text-gray-400">Intelligent COPD Management System for better respiratory health.</p>
                 </div>
-                
+
                 <div>
                     <h4 class="font-bold mb-4">Quick Links</h4>
                     <ul class="space-y-2 text-gray-400">
                         <li><a href="pages/dashboard.html" class="hover:text-white transition">Dashboard</a></li>
                         <li><a href="pages/prediction.html" class="hover:text-white transition">COPD Prediction</a></li>
-                        <li><a href="pages/diet-plan.html" class="hover:text-white transition">My Diet Plan</a></li>
                         <li><a href="pages/doctor-search.html" class="hover:text-white transition">Doctor Search</a></li>
                         <li><a href="pages/whatsapp-agent.html" class="hover:text-white transition">WhatsApp Agent</a></li>
                     </ul>
                 </div>
-                
+
                 <div>
                     <h4 class="font-bold mb-4">Support</h4>
                     <ul class="space-y-2 text-gray-400">
                         <li><a href="#" class="hover:text-white transition">Help Center</a></li>
                         <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
                         <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
-                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact Us</a></li>
                     </ul>
                 </div>
-                
+
                 <div>
                     <h4 class="font-bold mb-4">Contact Info</h4>
                     <ul class="space-y-2 text-gray-400">
@@ -383,7 +369,7 @@
                         <li><i class="fas fa-phone mr-2"></i> +91 6367884749</li>
                         <li><i class="fas fa-map-marker-alt mr-2"></i> Kota, Rajasthan</li>
                     </ul>
-                    
+
                     <div class="flex space-x-4 mt-6">
                         <a href="#" class="text-2xl text-gray-400 hover:text-white"><i class="fab fa-facebook"></i></a>
                         <a href="#" class="text-2xl text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
@@ -392,7 +378,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
                 <p>&copy; 2026 COPD Care AI. All rights reserved. Technovation 2026 Project.</p>
             </div>
@@ -406,7 +392,7 @@
             duration: 1000,
             once: true
         });
-        
+
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
             menu.classList.toggle('hidden');

@@ -4,35 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - COPD Care AI</title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
+
     <style>
-        * {
-            font-family: 'Inter', sans-serif;
-        }
-        
-        .sidebar-item {
-            transition: all 0.3s ease;
-        }
-        
-        .sidebar-item:hover {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        
+        * { font-family: 'Inter', sans-serif; }
+        .sidebar-item { transition: all 0.3s ease; }
+        .sidebar-item:hover,
         .sidebar-item.active {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
         }
-        
         .weather-card {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
@@ -40,7 +29,7 @@
     <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body class="bg-gray-100">
-    
+
     <div class="flex h-screen">
         <!-- Sidebar -->
         <div class="w-64 bg-white shadow-lg fixed h-full">
@@ -55,18 +44,18 @@
                         <span class="text-xs font-medium text-blue-600 block">AI</span>
                     </div>
                 </div>
-                
+
                 <!-- User Info -->
                 <div class="flex items-center space-x-3 mb-6 p-3 bg-gray-50 rounded-lg">
                     <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold" id="userInitials">
-                        BG
+                        --
                     </div>
                     <div>
                         <div class="font-semibold" id="userName">Loading...</div>
                         <div class="text-xs text-gray-500">Patient</div>
                     </div>
                 </div>
-                
+
                 <!-- Navigation -->
                 <nav class="space-y-2">
                     <a href="dashboard.html" class="sidebar-item active flex items-center space-x-3 px-4 py-3 rounded-lg">
@@ -76,10 +65,6 @@
                     <a href="prediction.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:text-white">
                         <i class="fas fa-robot w-6"></i>
                         <span>COPD Prediction</span>
-                    </a>
-                    <a href="diet-plan.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:text-white">
-                        <i class="fas fa-utensils w-6"></i>
-                        <span>My Diet Plan</span>
                     </a>
                     <a href="doctor-search.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:text-white">
                         <i class="fas fa-map-marker-alt w-6"></i>
@@ -95,7 +80,7 @@
                     </a>
                 </nav>
             </div>
-            
+
             <!-- Logout -->
             <div class="absolute bottom-0 w-64 p-6 border-t">
                 <button onclick="logout()" class="flex items-center space-x-3 text-gray-600 hover:text-red-600 w-full">
@@ -104,23 +89,23 @@
                 </button>
             </div>
         </div>
-        
+
         <!-- Main Content -->
-        <div class="flex-1 ml-64 p-8">
+        <div class="flex-1 ml-64 p-8 overflow-y-auto">
             <!-- Top Bar -->
             <div class="flex justify-between items-center mb-8">
-                <h1 class="text-3xl font-bold text-gray-800">Welcome back, <span id="welcomeName">Loading...</span></h1>
-                
+                <h1 class="text-3xl font-bold text-gray-800">Welcome back, <span id="welcomeName">...</span></h1>
+
                 <div class="flex items-center space-x-4">
                     <!-- Weather -->
                     <div class="weather-card text-white px-4 py-2 rounded-lg flex items-center space-x-3">
                         <i class="fas fa-sun text-2xl"></i>
                         <div>
-                            <div class="text-sm">Kota, Rajasthan</div>
+                            <div class="text-sm" id="weatherCity">Kota, Rajasthan</div>
                             <div class="font-semibold">25°C Sunny</div>
                         </div>
                     </div>
-                    
+
                     <!-- Notifications -->
                     <button class="relative">
                         <i class="fas fa-bell text-2xl text-gray-600"></i>
@@ -128,32 +113,21 @@
                     </button>
                 </div>
             </div>
-            
-            <!-- Stats Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+            <!-- Stats Grid (3 balanced columns) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div class="bg-white rounded-xl p-6 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
                             <i class="fas fa-heartbeat text-2xl text-blue-600"></i>
                         </div>
-                        <span class="text-sm text-gray-500">Last updated 2 days ago</span>
+                        <span class="text-sm text-gray-500" id="statLastUpdated">Not checked yet</span>
                     </div>
-                    <div class="text-2xl font-bold text-gray-800">Mild Risk</div>
-                    <div class="text-sm text-gray-500">72% Risk Level</div>
-                    <a href="prediction.html" class="text-blue-600 text-sm font-semibold mt-2 inline-block">View Report →</a>
+                    <div class="text-2xl font-bold text-gray-800" id="statRiskLevel">No Check Yet</div>
+                    <div class="text-sm text-gray-500" id="statRiskScore">Take your first risk check</div>
+                    <a href="prediction.html" class="text-blue-600 text-sm font-semibold mt-2 inline-block">Check Risk →</a>
                 </div>
-                
-                <div class="bg-white rounded-xl p-6 shadow-sm">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-utensils text-2xl text-green-600"></i>
-                        </div>
-                    </div>
-                    <div class="text-2xl font-bold text-gray-800">Today's Diet</div>
-                    <div class="text-sm text-gray-500">Breakfast: Oatmeal with berries</div>
-                    <a href="diet-plan.html" class="text-green-600 text-sm font-semibold mt-2 inline-block">View Full Plan →</a>
-                </div>
-                
+
                 <div class="bg-white rounded-xl p-6 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
@@ -164,7 +138,7 @@
                     <div class="text-sm text-gray-500">Available in your area</div>
                     <a href="doctor-search.html" class="text-purple-600 text-sm font-semibold mt-2 inline-block">Find Now →</a>
                 </div>
-                
+
                 <div class="bg-white rounded-xl p-6 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
@@ -176,7 +150,7 @@
                     <a href="whatsapp-agent.html" class="text-yellow-600 text-sm font-semibold mt-2 inline-block">Chat Now →</a>
                 </div>
             </div>
-            
+
             <!-- Main Dashboard Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Left Column -->
@@ -185,66 +159,25 @@
                     <div class="bg-white rounded-xl p-6 shadow-sm">
                         <div class="flex justify-between items-center mb-6">
                             <h2 class="text-xl font-bold text-gray-800">Recent Prediction Status</h2>
-                            <span class="text-sm text-gray-500">2 days ago</span>
+                            <span class="text-sm text-gray-500" id="recentRiskDate">No entry yet</span>
                         </div>
-                        
+
                         <div class="flex items-center justify-between p-4 bg-blue-50 rounded-lg">
                             <div>
                                 <div class="text-sm text-gray-600">Result</div>
-                                <div class="text-2xl font-bold text-blue-600">Mild Risk (72%)</div>
+                                <div class="text-2xl font-bold text-blue-600" id="recentRiskText">Not Assessed Yet</div>
                             </div>
                             <a href="prediction.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
-                                View Detailed Report
+                                Start Risk Check
                             </a>
                         </div>
-                        
-                        <div class="mt-4 text-sm text-gray-600">
+
+                        <div class="mt-4 text-sm text-gray-600" id="recentRecommendation">
                             <i class="fas fa-info-circle text-blue-600 mr-2"></i>
-                            Recommendation: Monitor symptoms, follow diet plan
+                            Complete a COPD risk assessment to see your personalized status here.
                         </div>
                     </div>
-                    
-                    <!-- Today's Diet Plan Detail -->
-                    <div class="bg-white rounded-xl p-6 shadow-sm">
-                        <h2 class="text-xl font-bold text-gray-800 mb-6">Today's Diet Plan</h2>
-                        
-                        <div class="grid md:grid-cols-3 gap-4">
-                            <div class="p-4 bg-orange-50 rounded-lg">
-                                <div class="flex items-center space-x-2 mb-3">
-                                    <i class="fas fa-sun text-orange-500"></i>
-                                    <span class="font-semibold">Breakfast</span>
-                                    <span class="text-xs text-gray-500 ml-auto">8:00 AM</span>
-                                </div>
-                                <p class="text-sm text-gray-700">Oatmeal with berries & almonds</p>
-                                <div class="mt-2 text-xs text-gray-500">420 kcal</div>
-                            </div>
-                            
-                            <div class="p-4 bg-green-50 rounded-lg">
-                                <div class="flex items-center space-x-2 mb-3">
-                                    <i class="fas fa-cloud-sun text-green-500"></i>
-                                    <span class="font-semibold">Lunch</span>
-                                    <span class="text-xs text-gray-500 ml-auto">1:00 PM</span>
-                                </div>
-                                <p class="text-sm text-gray-700">Grilled chicken with vegetables</p>
-                                <div class="mt-2 text-xs text-gray-500">550 kcal</div>
-                            </div>
-                            
-                            <div class="p-4 bg-blue-50 rounded-lg">
-                                <div class="flex items-center space-x-2 mb-3">
-                                    <i class="fas fa-moon text-blue-500"></i>
-                                    <span class="font-semibold">Dinner</span>
-                                    <span class="text-xs text-gray-500 ml-auto">7:00 PM</span>
-                                </div>
-                                <p class="text-sm text-gray-700">Salmon with quinoa & broccoli</p>
-                                <div class="mt-2 text-xs text-gray-500">480 kcal</div>
-                            </div>
-                        </div>
-                        
-                        <a href="diet-plan.html" class="text-blue-600 text-sm font-semibold mt-4 inline-block">
-                            View Complete Diet Chart →
-                        </a>
-                    </div>
-                    
+
                     <!-- Breathing Exercises -->
                     <div class="bg-white rounded-xl p-6 shadow-sm">
                         <h2 class="text-xl font-bold text-gray-800 mb-6">Breathing Exercises</h2>
@@ -261,7 +194,7 @@
                                     <i class="fas fa-play-circle text-2xl"></i>
                                 </a>
                             </div>
-                            
+
                             <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                                 <div class="flex items-center space-x-4">
                                     <i class="fas fa-lungs text-2xl text-green-600"></i>
@@ -275,19 +208,19 @@
                                 </a>
                             </div>
                         </div>
-                        
+
                         <a href="https://www.youtube.com/results?search_query=breathing+exercises" target="_blank" class="text-blue-600 text-sm font-semibold mt-4 inline-block">
                             Watch Tutorials →
                         </a>
                     </div>
                 </div>
-                
+
                 <!-- Right Column -->
                 <div class="space-y-8">
                     <!-- Local Doctors -->
                     <div class="bg-white rounded-xl p-6 shadow-sm">
                         <h2 class="text-xl font-bold text-gray-800 mb-6">Local Doctors in Kota</h2>
-                        
+
                         <div class="space-y-4">
                             <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
                                 <div class="flex items-center space-x-3">
@@ -295,76 +228,76 @@
                                         <i class="fas fa-user-md text-blue-600"></i>
                                     </div>
                                     <div>
-                                        <div class="font-semibold">Dr. Bharat Goswami</div>
+                                        <div class="font-semibold">Dr. Kapil Bhola</div>
                                         <div class="text-xs text-gray-500">Pulmonologist</div>
                                     </div>
                                 </div>
-                                <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">
+                                <a href="doctor-search.html" class="text-sm bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">
                                     Book
-                                </button>
+                                </a>
                             </div>
-                            
+
                             <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
                                 <div class="flex items-center space-x-3">
                                     <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
                                         <i class="fas fa-user-md text-green-600"></i>
                                     </div>
                                     <div>
-                                        <div class="font-semibold">Dr. Khaka Whikantur</div>
+                                        <div class="font-semibold">Dr. Ashok Kumar Tiwari</div>
                                         <div class="text-xs text-gray-500">Chest Physician</div>
                                     </div>
                                 </div>
-                                <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">
+                                <a href="doctor-search.html" class="text-sm bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">
                                     Book
-                                </button>
+                                </a>
                             </div>
-                            
+
                             <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
                                 <div class="flex items-center space-x-3">
                                     <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
                                         <i class="fas fa-user-md text-purple-600"></i>
                                     </div>
                                     <div>
-                                        <div class="font-semibold">Dr. Aurat Goswami</div>
+                                        <div class="font-semibold">Dr. Priyanka Upadhyay</div>
                                         <div class="text-xs text-gray-500">Respiratory Specialist</div>
                                     </div>
                                 </div>
-                                <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">
+                                <a href="doctor-search.html" class="text-sm bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">
                                     Book
-                                </button>
+                                </a>
                             </div>
                         </div>
-                        
+
                         <a href="doctor-search.html" class="text-blue-600 text-sm font-semibold mt-4 inline-block">
                             View All Doctors →
                         </a>
                     </div>
-                    
+
                     <!-- AI Agent Chat -->
                     <div class="bg-white rounded-xl p-6 shadow-sm">
                         <div class="flex items-center justify-between mb-4">
                             <h2 class="text-xl font-bold text-gray-800">AI Agent Chat</h2>
                             <span class="bg-green-500 text-white text-xs px-2 py-1 rounded-full">Online</span>
                         </div>
-                        
+
                         <div class="bg-gray-50 rounded-lg p-4 h-40 overflow-y-auto mb-4">
                             <div class="mb-3">
-                                <div class="bg-blue-100 text-blue-800 p-3 rounded-lg inline-block max-w-xs">
-                                    Hi <span id="chatName">User</span>, your risk level is Mild (72%)
+                                <div class="bg-blue-100 text-blue-800 p-3 rounded-lg inline-block max-w-xs" id="chatRiskSummary">
+                                    Hi <span id="chatName">User</span>, ready to check your respiratory health today?
                                 </div>
                                 <div class="text-xs text-gray-500 mt-1">AI Agent • Just now</div>
                             </div>
                         </div>
-                        
+
                         <div class="flex space-x-2">
-                            <input type="text" placeholder="Type your message..." 
+                            <input type="text" placeholder="Type your message..."
                                    class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
-                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                            <a href="whatsapp-agent.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center">
                                 <i class="fas fa-paper-plane"></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
-                    
+
                     <!-- Emergency Section -->
                     <div class="bg-red-50 rounded-xl p-6 border border-red-200">
                         <h3 class="font-bold text-red-800 mb-3">Emergency Symptoms</h3>
@@ -373,7 +306,7 @@
                             <li><i class="fas fa-exclamation-circle mr-2"></i>Blue lips or fingernails</li>
                             <li><i class="fas fa-exclamation-circle mr-2"></i>Rapid heartbeat</li>
                         </ul>
-                        
+
                         <div class="grid grid-cols-2 gap-3">
                             <button onclick="confirmEmergencyCall()" class="bg-red-600 text-white text-center py-2 rounded-lg hover:bg-red-700">
                                 <i class="fas fa-phone-alt mr-2"></i>Call Emergency
@@ -387,14 +320,13 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 
     <script>
-        // 🔥 Firebase configuration
         const firebaseConfig = {
             apiKey: "AIzaSyDbY_yYOIS0KiWOMXFoTKxqiflmDBNnyoE",
             authDomain: "copd-care.firebaseapp.com",
@@ -409,69 +341,138 @@
         const auth = firebase.auth();
         const db = firebase.firestore();
 
-        // Helper to apply user info to UI and localStorage
-        function applyUserProfile(firstName, lastName, email, uid) {
-            const safeFirst = firstName || (email ? email.split('@')[0] : 'User');
-            const safeLast = lastName || '';
+        function applyUserProfile(profile) {
+            let existing = {};
+            try { existing = JSON.parse(localStorage.getItem('user') || '{}'); } catch (e) {}
+            const isSameUser = existing.uid && profile.uid && existing.uid === profile.uid;
+
+            const safeFirst = (profile.firstName || (profile.email ? profile.email.split('@')[0] : 'User')).trim();
+            const safeLast = (profile.lastName || '').trim();
             const fullName = (safeFirst + ' ' + safeLast).trim();
-            document.getElementById('userName').innerText = fullName || email || 'User';
-            document.getElementById('welcomeName').innerText = safeFirst;
-            document.getElementById('chatName').innerText = safeFirst;
-            const initials = (safeFirst.charAt(0) + (safeLast.charAt(0) || '')).toUpperCase();
-            document.getElementById('userInitials').innerText = initials || 'U';
-            localStorage.setItem('firebaseLoggedIn', 'true');
-            localStorage.setItem('user', JSON.stringify({
+            const initials = (safeFirst.charAt(0) + (safeLast ? safeLast.charAt(0) : '')).toUpperCase() || 'U';
+
+            const mergedUser = {
+                uid: profile.uid || '',
                 firstName: safeFirst,
                 lastName: safeLast,
-                email: email || '',
-                uid: uid || '',
+                email: profile.email || '',
+                phone: profile.phone !== undefined ? profile.phone : (isSameUser ? (existing.phone || '') : ''),
+                dob: profile.dob !== undefined ? profile.dob : (isSameUser ? (existing.dob || '') : ''),
+                gender: profile.gender !== undefined ? profile.gender : (isSameUser ? (existing.gender || '') : ''),
+                city: profile.city !== undefined ? profile.city : (isSameUser ? (existing.city || '') : ''),
+                state: profile.state !== undefined ? profile.state : (isSameUser ? (existing.state || '') : ''),
                 isLoggedIn: true
-            }));
+            };
+
+            document.getElementById('userName').innerText = fullName;
+            document.getElementById('welcomeName').innerText = safeFirst;
+            document.getElementById('userInitials').innerText = initials;
+
+            if (mergedUser.city || mergedUser.state) {
+                document.getElementById('weatherCity').innerText =
+                    [mergedUser.city, mergedUser.state].filter(Boolean).join(', ');
+            }
+
+            localStorage.setItem('firebaseLoggedIn', 'true');
+            localStorage.setItem('user', JSON.stringify(mergedUser));
+
+            loadUserPrediction(mergedUser.uid, safeFirst);
         }
 
-        // Check authentication state
+        function loadUserPrediction(uid, firstName) {
+            if (!uid) return;
+            let pred = null;
+            try { pred = JSON.parse(localStorage.getItem('lastPrediction_' + uid) || 'null'); } catch (e) {}
+
+            if (!pred) {
+                document.getElementById('statRiskLevel').innerText = 'No Check Yet';
+                document.getElementById('statRiskScore').innerText = 'Take your first risk check';
+                document.getElementById('statLastUpdated').innerText = 'Not checked yet';
+                document.getElementById('recentRiskText').innerText = 'Not Assessed Yet';
+                document.getElementById('recentRiskDate').innerText = 'No entry yet';
+                document.getElementById('recentRecommendation').innerHTML =
+                    '<i class="fas fa-info-circle text-blue-600 mr-2"></i>Complete a COPD risk assessment to see your personalized status here.';
+                document.getElementById('chatRiskSummary').innerHTML =
+                    `Hi <span id="chatName">${firstName}</span>, you haven't done a COPD risk check yet. Tap COPD Prediction to start!`;
+                return;
+            }
+
+            const dateStr = pred.timestamp
+                ? new Date(pred.timestamp).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+                : 'Recently';
+
+            document.getElementById('statRiskLevel').innerText = pred.riskLevel;
+            document.getElementById('statRiskScore').innerText = `${pred.riskScore}% Risk Level`;
+            document.getElementById('statLastUpdated').innerText = dateStr;
+            document.getElementById('recentRiskText').innerText = `${pred.riskLevel} (${pred.riskScore}%)`;
+            document.getElementById('recentRiskDate').innerText = dateStr;
+
+            if (pred.recommendations && pred.recommendations.length > 0) {
+                document.getElementById('recentRecommendation').innerHTML =
+                    `<i class="fas fa-info-circle text-blue-600 mr-2"></i>Recommendation: ${pred.recommendations[0]}`;
+            }
+
+            document.getElementById('chatRiskSummary').innerHTML =
+                `Hi <span id="chatName">${firstName}</span>, your latest result is <strong>${pred.riskLevel} (${pred.riskScore}%)</strong>.`;
+        }
+
         auth.onAuthStateChanged((user) => {
             if (user) {
-                // Signup ke time profile save late hui ho to yahan puri kar do
                 let pending = null;
                 try { pending = JSON.parse(localStorage.getItem('pendingProfile') || 'null'); } catch (e) {}
+
                 if (pending && pending.uid === user.uid) {
-                    applyUserProfile(pending.firstName, pending.lastName, user.email, user.uid);
-                    const p = Object.assign({}, pending); delete p.uid;
+                    applyUserProfile(pending);
+                    const p = Object.assign({}, pending);
+                    delete p.uid;
                     db.collection('users').doc(user.uid).set(Object.assign(p, {
                         createdAt: firebase.firestore.FieldValue.serverTimestamp()
                     }), { merge: true })
                         .then(() => localStorage.removeItem('pendingProfile'))
                         .catch((e) => console.error('Pending profile save failed:', e));
+                } else {
+                    const nameParts = (user.displayName || '').trim().split(' ');
+                    applyUserProfile({
+                        uid: user.uid,
+                        firstName: nameParts[0] || (user.email ? user.email.split('@')[0] : 'User'),
+                        lastName: nameParts.slice(1).join(' ') || '',
+                        email: user.email || '',
+                        phone: user.phoneNumber || undefined
+                    });
                 }
-                const nameParts = (user.displayName || '').trim().split(' ');
-                const fallbackFirst = nameParts[0] || (user.email ? user.email.split('@')[0] : 'User');
-                const fallbackLast = nameParts.slice(1).join(' ') || '';
-                applyUserProfile(fallbackFirst, fallbackLast, user.email, user.uid);
 
-                // User is logged in, fetch data from Firestore
                 db.collection('users').doc(user.uid).get()
                     .then((doc) => {
                         if (doc.exists) {
                             const data = doc.data();
-                            applyUserProfile(data.firstName || fallbackFirst, data.lastName || fallbackLast, user.email, user.uid);
+                            if (data.lastPrediction) {
+                                localStorage.setItem('lastPrediction_' + user.uid, JSON.stringify(data.lastPrediction));
+                            }
+                            applyUserProfile({
+                                uid: user.uid,
+                                firstName: data.firstName || (user.displayName ? user.displayName.split(' ')[0] : user.email.split('@')[0]),
+                                lastName: data.lastName || '',
+                                email: data.email || user.email || '',
+                                phone: data.phone || user.phoneNumber || '',
+                                dob: data.dob || '',
+                                gender: data.gender || '',
+                                city: data.city || '',
+                                state: data.state || ''
+                            });
                         }
                     })
-                    .catch((error) => {
-                        console.error('Error fetching user data:', error);
-                    });
+                    .catch((error) => console.error('Error fetching user data:', error));
             } else {
-                // No user logged in, redirect to login
                 localStorage.removeItem('firebaseLoggedIn');
                 localStorage.removeItem('user');
                 window.location.href = 'login.html';
             }
         });
 
-        // Logout function
         function logout() {
             localStorage.removeItem('firebaseLoggedIn');
             localStorage.removeItem('user');
+            localStorage.removeItem('pendingProfile');
             auth.signOut().then(() => {
                 window.location.href = '../index.html';
             }).catch((error) => {
@@ -479,8 +480,7 @@
             });
         }
 
-        // Emergency call
-        const emergencyNumber = "102";  // या "102" एम्बुलेंस के लिए
+        const emergencyNumber = "102";
         function confirmEmergencyCall() {
             if (confirm(`Are you sure you want to call emergency services (${emergencyNumber})?`)) {
                 window.location.href = `tel:${emergencyNumber}`;

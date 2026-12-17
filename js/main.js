@@ -37,12 +37,6 @@ const CONFIG = {
 
 // ==================== UTILITY FUNCTIONS ====================
 
-/**
- * Format date to readable string
- * @param {Date} date - Date object
- * @param {string} format - Format type (full, short, time)
- * @returns {string} Formatted date string
- */
 function formatDate(date = new Date(), format = 'full') {
     const options = {
         full: { year: 'numeric', month: 'long', day: 'numeric' },
@@ -50,24 +44,16 @@ function formatDate(date = new Date(), format = 'full') {
         time: { hour: '2-digit', minute: '2-digit' },
         datetime: { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }
     };
-    
+
     return date.toLocaleDateString('en-US', options[format] || options.full);
 }
 
-/**
- * Show toast notification
- * @param {string} message - Message to display
- * @param {string} type - success, error, info, warning
- * @param {number} duration - Duration in milliseconds
- */
 function showToast(message, type = 'info', duration = 3000) {
-    // Remove existing toast
     const existingToast = document.querySelector('.toast-notification');
     if (existingToast) {
         existingToast.remove();
     }
-    
-    // Create toast element
+
     const toast = document.createElement('div');
     toast.className = `toast-notification fixed bottom-4 right-4 px-6 py-4 rounded-lg shadow-xl text-white z-50 animate-slide-in ${getToastColor(type)}`;
     toast.innerHTML = `
@@ -76,21 +62,15 @@ function showToast(message, type = 'info', duration = 3000) {
             <span>${message}</span>
         </div>
     `;
-    
+
     document.body.appendChild(toast);
-    
-    // Auto remove
+
     setTimeout(() => {
         toast.classList.add('animate-fade-out');
         setTimeout(() => toast.remove(), 300);
     }, duration);
 }
 
-/**
- * Get toast color based on type
- * @param {string} type - Toast type
- * @returns {string} CSS class
- */
 function getToastColor(type) {
     const colors = {
         success: 'bg-green-600',
@@ -101,11 +81,6 @@ function getToastColor(type) {
     return colors[type] || colors.info;
 }
 
-/**
- * Get toast icon based on type
- * @param {string} type - Toast type
- * @returns {string} Font Awesome icon class
- */
 function getToastIcon(type) {
     const icons = {
         success: 'fa-check-circle',
@@ -116,10 +91,6 @@ function getToastIcon(type) {
     return icons[type] || icons.info;
 }
 
-/**
- * Show loading spinner
- * @param {string} message - Loading message
- */
 function showLoading(message = 'Loading...') {
     const loader = document.createElement('div');
     loader.className = 'loading-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
@@ -133,9 +104,6 @@ function showLoading(message = 'Loading...') {
     document.body.appendChild(loader);
 }
 
-/**
- * Hide loading spinner
- */
 function hideLoading() {
     const loader = document.getElementById('globalLoader');
     if (loader) {
@@ -143,12 +111,6 @@ function hideLoading() {
     }
 }
 
-/**
- * Debounce function for search inputs
- * @param {Function} func - Function to debounce
- * @param {number} wait - Wait time in milliseconds
- * @returns {Function} Debounced function
- */
 function debounce(func, wait = 300) {
     let timeout;
     return function executedFunction(...args) {
@@ -161,31 +123,16 @@ function debounce(func, wait = 300) {
     };
 }
 
-/**
- * Validate email format
- * @param {string} email - Email to validate
- * @returns {boolean} Is valid email
- */
 function validateEmail(email) {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(email);
 }
 
-/**
- * Validate phone number (Indian format)
- * @param {string} phone - Phone number to validate
- * @returns {boolean} Is valid phone number
- */
 function validatePhone(phone) {
     const re = /^[6-9]\d{9}$/;
     return re.test(phone.replace(/[^0-9]/g, ''));
 }
 
-/**
- * Format phone number to Indian format
- * @param {string} phone - Phone number
- * @returns {string} Formatted phone number
- */
 function formatPhone(phone) {
     const cleaned = phone.replace(/[^0-9]/g, '');
     if (cleaned.length === 10) {
@@ -194,22 +141,11 @@ function formatPhone(phone) {
     return phone;
 }
 
-/**
- * Calculate BMI
- * @param {number} weight - Weight in kg
- * @param {number} height - Height in cm
- * @returns {number} BMI value
- */
 function calculateBMI(weight, height) {
     const heightInMeters = height / 100;
     return (weight / (heightInMeters * heightInMeters)).toFixed(1);
 }
 
-/**
- * Get BMI category
- * @param {number} bmi - BMI value
- * @returns {string} BMI category
- */
 function getBMICategory(bmi) {
     if (bmi < 18.5) return 'Underweight';
     if (bmi < 25) return 'Normal weight';
@@ -219,11 +155,6 @@ function getBMICategory(bmi) {
 
 // ==================== LOCAL STORAGE MANAGEMENT ====================
 
-/**
- * Save data to localStorage
- * @param {string} key - Storage key
- * @param {any} data - Data to store
- */
 function saveToStorage(key, data) {
     try {
         localStorage.setItem(key, JSON.stringify(data));
@@ -234,11 +165,6 @@ function saveToStorage(key, data) {
     }
 }
 
-/**
- * Get data from localStorage
- * @param {string} key - Storage key
- * @returns {any} Stored data or null
- */
 function getFromStorage(key) {
     try {
         const data = localStorage.getItem(key);
@@ -249,10 +175,6 @@ function getFromStorage(key) {
     }
 }
 
-/**
- * Remove data from localStorage
- * @param {string} key - Storage key
- */
 function removeFromStorage(key) {
     try {
         localStorage.removeItem(key);
@@ -263,44 +185,30 @@ function removeFromStorage(key) {
     }
 }
 
-/**
- * Clear all app data from localStorage
- */
 function clearAppData() {
-    const keysToKeep = ['user']; // Keep user logged in
+    const keysToKeep = ['user', 'firebaseLoggedIn'];
     const allKeys = Object.keys(localStorage);
-    
+
     allKeys.forEach(key => {
         if (!keysToKeep.includes(key)) {
             localStorage.removeItem(key);
         }
     });
-    
+
     showToast('App data cleared successfully', 'success');
 }
 
 // ==================== USER MANAGEMENT ====================
 
-/**
- * Get current logged in user
- * @returns {object|null} User object or null
- */
 function getCurrentUser() {
     return getFromStorage('user');
 }
 
-/**
- * Check if user is logged in
- * @returns {boolean} Login status
- */
 function isLoggedIn() {
     const user = getCurrentUser();
-    return user && user.isLoggedIn;
+    return Boolean((user && user.isLoggedIn) || localStorage.getItem('firebaseLoggedIn') === 'true');
 }
 
-/**
- * Require authentication - redirect to login if not authenticated
- */
 function requireAuth() {
     if (localStorage.getItem('firebaseLoggedIn') === 'true') {
         return true;
@@ -312,25 +220,16 @@ function requireAuth() {
     return true;
 }
 
-/**
- * Logout user
- */
 function logout() {
-    const user = getCurrentUser();
-    if (user) {
-        user.isLoggedIn = false;
-        saveToStorage('user', user);
-    }
+    localStorage.removeItem('user');
+    localStorage.removeItem('firebaseLoggedIn');
+    localStorage.removeItem('pendingProfile');
     showToast('Logged out successfully', 'success');
     setTimeout(() => {
         window.location.href = '/index.html';
     }, 1000);
 }
 
-/**
- * Update user profile
- * @param {object} userData - Updated user data
- */
 function updateUserProfile(userData) {
     const currentUser = getCurrentUser();
     if (currentUser) {
@@ -344,47 +243,35 @@ function updateUserProfile(userData) {
 
 // ==================== API SIMULATION / MOCK DATA ====================
 
-/**
- * Mock API call for COPD prediction
- * @param {object} formData - Prediction form data
- * @returns {Promise} Prediction result
- */
 async function predictCOPD(formData) {
     showLoading('Analyzing your health data...');
-    
+
     return new Promise((resolve) => {
         setTimeout(() => {
             hideLoading();
-            
-            // Calculate mock risk score based on inputs
+
             let riskScore = 0;
-            
-            // Age factor
+
             if (formData.age > 60) riskScore += 25;
             else if (formData.age > 50) riskScore += 20;
             else if (formData.age > 40) riskScore += 15;
-            
-            // Smoking factor
+
             if (formData.smokingStatus === 'current') riskScore += 30;
             else if (formData.smokingStatus === 'former') riskScore += 15;
-            
-            // Symptoms count
+
             if (formData.symptoms) {
                 riskScore += formData.symptoms.length * 5;
             }
-            
-            // Oxygen level
+
             if (formData.oxygen < 90) riskScore += 25;
             else if (formData.oxygen < 95) riskScore += 15;
-            
-            // Cap at 100
+
             riskScore = Math.min(riskScore, 100);
-            
-            // Determine risk level
+
             let riskLevel = 'Low';
             if (riskScore > 60) riskLevel = 'High';
             else if (riskScore > 30) riskLevel = 'Moderate';
-            
+
             const result = {
                 success: true,
                 riskScore,
@@ -392,34 +279,26 @@ async function predictCOPD(formData) {
                 recommendations: getRecommendations(riskLevel),
                 timestamp: new Date().toISOString()
             };
-            
-            // Save prediction history
+
             savePredictionHistory(result);
-            
             resolve(result);
         }, 2000);
     });
 }
 
-/**
- * Get recommendations based on risk level
- * @param {string} riskLevel - Low/Moderate/High
- * @returns {Array} Recommendations list
- */
 function getRecommendations(riskLevel) {
     const recommendations = {
         Low: [
             'Maintain a healthy lifestyle with regular exercise',
-            'Eat a balanced diet rich in antioxidants',
+            'Maintain good indoor air quality and stay hydrated',
             'Avoid smoking and secondhand smoke',
             'Get annual check-ups',
             'Practice breathing exercises daily'
         ],
         Moderate: [
             'Consult a pulmonologist for a check-up',
-            'Follow an anti-inflammatory diet plan',
             'Monitor your symptoms daily',
-            'Avoid exposure to pollutants',
+            'Avoid exposure to smoke, dust, and pollutants',
             'Take prescribed medications regularly',
             'Practice pursed-lip breathing'
         ],
@@ -433,41 +312,31 @@ function getRecommendations(riskLevel) {
             'Consider pulmonary rehabilitation'
         ]
     };
-    
+
     return recommendations[riskLevel] || recommendations.Low;
 }
 
-/**
- * Save prediction to history
- * @param {object} prediction - Prediction result
- */
 function savePredictionHistory(prediction) {
     const user = getCurrentUser();
     if (user) {
-        const history = getFromStorage(`predictions_${user.email}`) || [];
+        const key = user.uid ? `predictions_${user.uid}` : `predictions_${user.email}`;
+        const history = getFromStorage(key) || [];
         history.unshift(prediction);
-        saveToStorage(`predictions_${user.email}`, history.slice(0, 10)); // Keep last 10
+        saveToStorage(key, history.slice(0, 10));
     }
 }
 
-/**
- * Get user's prediction history
- * @returns {Array} Prediction history
- */
 function getPredictionHistory() {
     const user = getCurrentUser();
     if (user) {
-        return getFromStorage(`predictions_${user.email}`) || [];
+        const key = user.uid ? `predictions_${user.uid}` : `predictions_${user.email}`;
+        return getFromStorage(key) || [];
     }
     return [];
 }
 
 // ==================== WHATSAPP INTEGRATION ====================
 
-/**
- * Open WhatsApp chat with predefined message
- * @param {string} message - Message to send
- */
 function openWhatsApp(message = 'Hello, I need help with COPD management') {
     const phoneNumber = CONFIG.WHATSAPP_NUMBER;
     const encodedMessage = encodeURIComponent(message);
@@ -475,51 +344,25 @@ function openWhatsApp(message = 'Hello, I need help with COPD management') {
     window.open(url, '_blank');
 }
 
-/**
- * Share diet plan on WhatsApp
- * @param {object} dietPlan - Diet plan data
- */
-function shareDietPlanOnWhatsApp(dietPlan) {
-    const message = `*My COPD Diet Plan*\n\n` +
-        `*Breakfast:* ${dietPlan.breakfast}\n` +
-        `*Lunch:* ${dietPlan.lunch}\n` +
-        `*Dinner:* ${dietPlan.dinner}\n` +
-        `*Calories:* ${dietPlan.calories} kcal\n\n` +
-        `Sent from COPD Care AI`;
-    
-    openWhatsApp(message);
-}
-
-/**
- * Share health report on WhatsApp
- * @param {object} report - Health report data
- */
 function shareHealthReport(report) {
     const message = `*My COPD Health Report*\n\n` +
         `*Risk Level:* ${report.riskLevel} (${report.riskScore}%)\n` +
         `*Date:* ${formatDate(new Date(report.timestamp), 'full')}\n` +
         `*Recommendations:*\n${report.recommendations.map(r => `• ${r}`).join('\n')}\n\n` +
         `Sent from COPD Care AI`;
-    
+
     openWhatsApp(message);
 }
 
 // ==================== DOCTOR SEARCH ====================
 
-/**
- * Search for doctors near location
- * @param {string} location - Location to search
- * @param {number} radius - Search radius in km
- * @returns {Promise} List of doctors
- */
 async function searchDoctors(location, radius = 10) {
     showLoading('Searching for doctors...');
-    
+
     return new Promise((resolve) => {
         setTimeout(() => {
             hideLoading();
-            
-            // Mock doctor data
+
             const doctors = [
                 {
                     id: 1,
@@ -597,47 +440,42 @@ async function searchDoctors(location, radius = 10) {
                     distance: '2.8 km'
                 }
             ];
-            
+
             resolve({
                 success: true,
                 count: doctors.length,
-                doctors: doctors.filter(d => d.distance <= `${radius} km` || true)
+                doctors: doctors.filter(d => parseFloat(d.distance) <= radius)
             });
         }, 1500);
     });
 }
 
-/**
- * Book appointment with doctor
- * @param {number} doctorId - Doctor ID
- * @param {object} appointmentData - Appointment details
- */
 function bookAppointment(doctorId, appointmentData) {
     showLoading('Booking appointment...');
-    
+
     return new Promise((resolve) => {
         setTimeout(() => {
             hideLoading();
-            
-            const success = Math.random() > 0.2; // 80% success rate
-            
+
+            const success = Math.random() > 0.2;
+
             if (success) {
                 const bookingId = 'APT' + Date.now();
                 showToast('Appointment booked successfully!', 'success');
-                
-                // Save to appointments history
+
                 const user = getCurrentUser();
                 if (user) {
-                    const appointments = getFromStorage(`appointments_${user.email}`) || [];
+                    const key = user.uid ? `appointments_${user.uid}` : `appointments_${user.email}`;
+                    const appointments = getFromStorage(key) || [];
                     appointments.unshift({
                         id: bookingId,
                         doctorId,
                         ...appointmentData,
                         timestamp: new Date().toISOString()
                     });
-                    saveToStorage(`appointments_${user.email}`, appointments.slice(0, 20));
+                    saveToStorage(key, appointments.slice(0, 20));
                 }
-                
+
                 resolve({
                     success: true,
                     bookingId,
@@ -656,17 +494,13 @@ function bookAppointment(doctorId, appointmentData) {
 
 // ==================== WEATHER & LOCATION ====================
 
-/**
- * Get user's current location
- * @returns {Promise} Location coordinates
- */
 function getCurrentLocation() {
     return new Promise((resolve, reject) => {
         if (!navigator.geolocation) {
             reject(new Error('Geolocation not supported'));
             return;
         }
-        
+
         navigator.geolocation.getCurrentPosition(
             (position) => {
                 resolve({
@@ -686,18 +520,11 @@ function getCurrentLocation() {
     });
 }
 
-/**
- * Get weather data for location
- * @param {number} lat - Latitude
- * @param {number} lng - Longitude
- * @returns {Promise} Weather data
- */
 async function getWeatherData(lat, lng) {
-    // Mock weather data (in real app, call weather API)
     const weatherConditions = ['Sunny', 'Cloudy', 'Partly Cloudy', 'Clear', 'Rainy'];
     const randomCondition = weatherConditions[Math.floor(Math.random() * weatherConditions.length)];
-    const randomTemp = Math.floor(Math.random() * (35 - 20) + 20); // 20-35°C
-    
+    const randomTemp = Math.floor(Math.random() * (35 - 20) + 20);
+
     return {
         temp: randomTemp,
         condition: randomCondition,
@@ -707,11 +534,6 @@ async function getWeatherData(lat, lng) {
     };
 }
 
-/**
- * Get weather icon based on condition
- * @param {string} condition - Weather condition
- * @returns {string} Font Awesome icon class
- */
 function getWeatherIcon(condition) {
     const icons = {
         'Sunny': 'fa-sun text-yellow-500',
@@ -725,9 +547,6 @@ function getWeatherIcon(condition) {
 
 // ==================== BREATHING EXERCISES ====================
 
-/**
- * Breathing exercises library
- */
 const breathingExercises = [
     {
         id: 1,
@@ -794,108 +613,72 @@ const breathingExercises = [
     }
 ];
 
-/**
- * Get all breathing exercises
- * @returns {Array} Breathing exercises
- */
 function getBreathingExercises() {
     return breathingExercises;
 }
 
-/**
- * Get exercise by ID
- * @param {number} id - Exercise ID
- * @returns {object} Exercise object
- */
 function getExerciseById(id) {
     return breathingExercises.find(ex => ex.id === id);
 }
 
 // ==================== ANALYTICS & TRACKING ====================
 
-/**
- * Track user activity
- * @param {string} action - Action performed
- * @param {object} data - Additional data
- */
 function trackActivity(action, data = {}) {
     const user = getCurrentUser();
     if (user) {
-        const activities = getFromStorage(`activities_${user.email}`) || [];
+        const key = user.uid ? `activities_${user.uid}` : `activities_${user.email}`;
+        const activities = getFromStorage(key) || [];
         activities.unshift({
             action,
             data,
             timestamp: new Date().toISOString()
         });
-        saveToStorage(`activities_${user.email}`, activities.slice(0, 50));
+        saveToStorage(key, activities.slice(0, 50));
     }
 }
 
-/**
- * Get user activity history
- * @returns {Array} Activity history
- */
 function getActivityHistory() {
     const user = getCurrentUser();
     if (user) {
-        return getFromStorage(`activities_${user.email}`) || [];
+        const key = user.uid ? `activities_${user.uid}` : `activities_${user.email}`;
+        return getFromStorage(key) || [];
     }
     return [];
 }
 
-/**
- * Calculate health score based on various factors
- * @param {object} healthData - Health data
- * @returns {number} Health score (0-100)
- */
 function calculateHealthScore(healthData) {
-    let score = 70; // Base score
-    
-    // Adjust based on risk level
+    let score = 70;
+
     if (healthData.riskLevel === 'Low') score += 20;
     else if (healthData.riskLevel === 'Moderate') score -= 10;
     else if (healthData.riskLevel === 'High') score -= 30;
-    
-    // Adjust based on exercise frequency
+
     if (healthData.exerciseFrequency === 'daily') score += 10;
     else if (healthData.exerciseFrequency === 'weekly') score += 5;
-    
-    // Adjust based on diet adherence
-    if (healthData.dietAdherence > 80) score += 10;
-    else if (healthData.dietAdherence < 50) score -= 10;
-    
-    // Cap between 0-100
+
     return Math.max(0, Math.min(100, score));
 }
 
 // ==================== INITIALIZATION ====================
 
-/**
- * Initialize app on page load
- */
 document.addEventListener('DOMContentLoaded', function() {
-    // Add global styles
     addGlobalStyles();
-    
-    // Check authentication on protected pages
+
     const protectedPages = [
         'dashboard.html',
         'prediction.html',
-        'diet-plan.html',
         'doctor-search.html',
         'whatsapp-agent.html',
         'settings.html'
     ];
-    
+
     const currentPage = window.location.pathname.split('/').pop();
     if (protectedPages.includes(currentPage)) {
         requireAuth();
     }
-    
-    // Update user name in sidebar if exists
+
     updateSidebarUser();
-    
-    // Add smooth scrolling for anchor links
+
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
@@ -905,103 +688,59 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
-    
-    // Add active class to current nav item
+
     highlightCurrentNav();
 });
 
-/**
- * Add global styles to document
- */
 function addGlobalStyles() {
     const style = document.createElement('style');
     style.textContent = `
         @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
-        
         @keyframes fadeOut {
-            from {
-                opacity: 1;
-            }
-            to {
-                opacity: 0;
-            }
+            from { opacity: 1; }
+            to { opacity: 0; }
         }
-        
-        .animate-slide-in {
-            animation: slideIn 0.3s ease-out;
-        }
-        
-        .animate-fade-out {
-            animation: fadeOut 0.3s ease-out;
-        }
-        
-        .toast-notification {
-            z-index: 9999;
-            min-width: 300px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        
-        .loading-overlay {
-            z-index: 10000;
-        }
-        
+        .animate-slide-in { animation: slideIn 0.3s ease-out; }
+        .animate-fade-out { animation: fadeOut 0.3s ease-out; }
+        .toast-notification { z-index: 9999; min-width: 300px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .loading-overlay { z-index: 10000; }
         .gradient-text {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        
-        .hover-scale {
-            transition: transform 0.3s ease;
-        }
-        
-        .hover-scale:hover {
-            transform: scale(1.05);
-        }
-        
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        
-        .card-hover:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
+        .hover-scale { transition: transform 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
     `;
     document.head.appendChild(style);
 }
 
-/**
- * Update sidebar user name
- */
 function updateSidebarUser() {
-    const userNameElements = document.querySelectorAll('#userName, .user-name');
     const user = getCurrentUser();
-    
-    if (user && userNameElements.length) {
-        const displayName = user.firstName || user.name || 'User';
-        userNameElements.forEach(el => {
-            el.textContent = displayName;
-        });
-    }
+    if (!user) return;
+
+    const first = (user.firstName || user.name || (user.email ? user.email.split('@')[0] : 'User')).trim();
+    const last = (user.lastName || '').trim();
+    const fullName = `${first} ${last}`.trim();
+    const initials = (first.charAt(0) + (last ? last.charAt(0) : '')).toUpperCase() || 'U';
+
+    document.querySelectorAll('#userName, .user-name').forEach(el => {
+        el.textContent = fullName;
+    });
+    document.querySelectorAll('#userInitials, .user-initials').forEach(el => {
+        el.textContent = initials;
+    });
 }
 
-/**
- * Highlight current navigation item
- */
 function highlightCurrentNav() {
     const currentPage = window.location.pathname.split('/').pop();
     const navLinks = document.querySelectorAll('.sidebar-item, nav a');
-    
+
     navLinks.forEach(link => {
         const href = link.getAttribute('href');
         if (href && href.includes(currentPage)) {
@@ -1012,66 +751,42 @@ function highlightCurrentNav() {
 
 // ==================== EXPORT FUNCTIONS ====================
 
-// Make functions globally available
 window.COPDApp = {
-    // Core
     formatDate,
     showToast,
     showLoading,
     hideLoading,
     debounce,
-    
-    // User
     getCurrentUser,
     isLoggedIn,
     requireAuth,
     logout,
     updateUserProfile,
-    
-    // Storage
     saveToStorage,
     getFromStorage,
     removeFromStorage,
     clearAppData,
-    
-    // Prediction
     predictCOPD,
     getPredictionHistory,
-    
-    // WhatsApp
     openWhatsApp,
-    shareDietPlanOnWhatsApp,
     shareHealthReport,
-    
-    // Doctors
     searchDoctors,
     bookAppointment,
-    
-    // Location
     getCurrentLocation,
     getWeatherData,
-    
-    // Exercises
     getBreathingExercises,
     getExerciseById,
-    
-    // Analytics
     trackActivity,
     getActivityHistory,
     calculateHealthScore,
-    
-    // Validation
     validateEmail,
     validatePhone,
     formatPhone,
     calculateBMI,
     getBMICategory,
-    
-    // Config
     CONFIG
 };
 
-// Export individual functions for direct use
 window.formatDate = formatDate;
 window.showToast = showToast;
 window.showLoading = showLoading;
