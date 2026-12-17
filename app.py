@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, Response, request, jsonify, send_from_directory
 from flask_cors import CORS
 import joblib
 import numpy as np
@@ -7,7 +7,19 @@ import os
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(__name__, static_folder=None)
+app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 CORS(app)
+
+
+# ==================== DISABLE BROWSER CACHE ====================
+@app.after_request
+def disable_cache(response):
+    """Stop Chrome from serving stale CSS/JS/HTML from disk cache."""
+    response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    return response
+
 
 # ==================== MODEL LOADING ====================
 model = None
@@ -30,6 +42,35 @@ except Exception as e:
 
 
 # ==================== HELPERS ====================
+def get_file_version(rel_path):
+    """Return file modified timestamp for automatic cache-busting."""
+    full_path = os.path.join(BASE_DIR, rel_path)
+    try:
+        return str(int(os.path.getmtime(full_path)))
+    except OSError:
+        return '1'
+
+
+def serve_html_file(directory, filename):
+    """Serve HTML with versioned CSS/JS URLs so Chrome always loads latest theme."""
+    safe_dir = os.path.realpath(directory)
+    target_path = os.path.realpath(os.path.join(safe_dir, filename))
+
+    if not target_path.startswith(safe_dir) or not os.path.isfile(target_path):
+        return jsonify({'error': 'Page not found'}), 404
+
+    with open(target_path, 'r', encoding='utf-8') as f:
+        html = f.read()
+
+    css_ver = get_file_version(os.path.join('css', 'responsive.css'))
+    js_ver = get_file_version(os.path.join('js', 'responsive.js'))
+
+    html = html.replace('responsive.css"', f'responsive.css?v={css_ver}"')
+    html = html.replace('responsive.js"', f'responsive.js?v={js_ver}"')
+
+    return Response(html, mimetype='text/html; charset=utf-8')
+
+
 def parse_float(data, key, default=None):
     """Safely parse numeric input with optional default fallback."""
     val = data.get(key)
@@ -52,7 +93,7 @@ def is_valid_image_bytes(raw_bytes):
 # ==================== ROUTES ====================
 @app.route('/')
 def home():
-    return send_from_directory(BASE_DIR, 'index.html')
+    return serve_html_file(BASE_DIR, 'index.html')
 
 
 @app.route('/health')
@@ -62,15 +103,27 @@ def health():
 
 @app.route('/<path:page>')
 def render_page(page):
-    """Serve only frontend files, never app.py, .git or the model"""
+    """Serve only frontend files, never app.py, .git or the model."""
     if page == 'index.html':
-        return send_from_directory(BASE_DIR, page)
+        return serve_html_file(BASE_DIR, 'index.html')
+
     folder, _, name = page.rpartition('/')
+
+    if folder == 'pages' and name.endswith('.html'):
+        return serve_html_file(os.path.join(BASE_DIR, 'pages'), name)
+
     if folder in ('pages', 'css', 'js', 'assets/images') and not name.endswith('.docx'):
-        return send_from_directory(os.path.join(BASE_DIR, folder), name)
+        return send_from_directory(
+            os.path.join(BASE_DIR, folder),
+            name,
+            max_age=0,
+            conditional=False
+        )
+
     if not folder:
         name = name if name.endswith('.html') else f'{name}.html'
-        return send_from_directory(os.path.join(BASE_DIR, 'pages'), name)
+        return serve_html_file(os.path.join(BASE_DIR, 'pages'), name)
+
     return jsonify({'error': 'Page not found'}), 404
 
 
@@ -78,13 +131,12 @@ def render_page(page):
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
-        # Support both multipart/form-data (with optional X-ray) and JSON
         if request.content_type and 'multipart/form-data' in request.content_type:
             data = request.form
         else:
             data = request.get_json(silent=True) or {}
 
-        # Optional chest X-ray check strictly in memory (never written to disk)
+        # Optional chest X-ray check strictly in memory (never saved to disk)
         xray_checked = False
         xray_file = request.files.get('xray')
         if xray_file and xray_file.filename:

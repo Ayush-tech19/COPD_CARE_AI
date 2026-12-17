@@ -1,9 +1,14 @@
-// Adds the mobile menu button to pages that have a sidebar
+// Adds theme classes & mobile menu button to all pages that have a sidebar
 document.addEventListener('DOMContentLoaded', () => {
-  const main = document.querySelector('.flex.h-screen > .ml-64');
-  if (!main) return;
-  const shell = main.parentElement;
-  const side = shell.firstElementChild;
+  const navItem = document.querySelector('.sidebar-item');
+  const side = navItem ? navItem.closest('aside, .fixed, .sidebar') : null;
+  if (!side) return;
+
+  const shell = side.parentElement;
+  const main = side.nextElementSibling || document.querySelector('.ml-64');
+  if (!shell || !main) return;
+
+  document.body.classList.add('app-page');
   shell.classList.add('app-shell');
   side.classList.add('app-side');
   main.classList.add('app-main');
@@ -20,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     button.setAttribute('aria-expanded', String(open));
   };
+
   button.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
   backdrop.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });

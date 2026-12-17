@@ -1,15 +1,216 @@
-/* Phone and tablet layout. Desktop (1024px+) is unchanged. */
+/* ==================== POST-LOGIN ATTRACTIVE THEME (BG + SIDEBAR) ==================== */
+/* Applies automatically to all logged-in pages without affecting index/login/signup */
+
+body.app-page,
+body:has(.sidebar-item) {
+  background-color: #dde8fb !important;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(124, 58, 237, 0.20) 0%, transparent 45%),
+    radial-gradient(circle at 82% 88%, rgba(16, 185, 129, 0.18) 0%, transparent 48%),
+    linear-gradient(135deg, #dce8fc 0%, #e8e6fb 50%, #dcf2ee 100%) !important;
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+
+body.app-page .app-shell,
+body.app-page .app-main,
+body:has(.sidebar-item) .flex.h-screen,
+body:has(.sidebar-item) .ml-64 {
+  background: transparent !important;
+}
+
+/* Main content cards pop cleanly over the gradient background */
+body.app-page .app-main .bg-white:not(.rounded-full),
+body.app-page .app-main .form-card,
+body.app-page .app-main .doctor-card,
+body:has(.sidebar-item) .ml-64 .bg-white:not(.rounded-full),
+body:has(.sidebar-item) .ml-64 .form-card,
+body:has(.sidebar-item) .ml-64 .doctor-card {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 10px 28px -8px rgba(30, 41, 59, 0.12), 0 2px 6px -2px rgba(30, 41, 59, 0.06) !important;
+}
+
+/* ==================== LEFT SIDEBAR (DARK NAVY-INDIGO GLASS) ==================== */
+body.app-page .app-side,
+body:has(.sidebar-item) .w-64.fixed,
+body:has(.sidebar-item) .sidebar.fixed {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.25), transparent 52%),
+    radial-gradient(circle at 100% 100%, rgba(99, 102, 241, 0.22), transparent 50%),
+    linear-gradient(180deg, #0b1120 0%, #162044 55%, #0f172a 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: 8px 0 30px rgba(15, 23, 42, 0.22) !important;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  color: #e2e8f0 !important;
+}
+
+@media (min-width: 1024px) {
+  body.app-page .app-side,
+  body:has(.sidebar-item) .w-64.fixed,
+  body:has(.sidebar-item) .sidebar.fixed {
+    width: 16rem !important;
+  }
+}
+
+/* Sidebar scrollbar */
+.app-side::-webkit-scrollbar,
+body:has(.sidebar-item) .w-64.fixed::-webkit-scrollbar {
+  width: 5px;
+}
+.app-side::-webkit-scrollbar-thumb,
+body:has(.sidebar-item) .w-64.fixed::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.30);
+  border-radius: 9999px;
+}
+
+/* Logo text */
+.app-side .text-gray-800,
+.app-side .bg-clip-text,
+body:has(.sidebar-item) .w-64.fixed .text-gray-800,
+body:has(.sidebar-item) .sidebar.fixed .bg-clip-text {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+}
+
+.app-side .text-blue-600,
+body:has(.sidebar-item) .w-64.fixed .text-blue-600,
+body:has(.sidebar-item) .sidebar.fixed .text-blue-600 {
+  color: #38bdf8 !important;
+  letter-spacing: 0.08em;
+}
+
+/* User profile card inside sidebar */
+.app-side .bg-gray-50,
+.app-side .user-info,
+body:has(.sidebar-item) .w-64.fixed .bg-gray-50,
+body:has(.sidebar-item) .sidebar.fixed .user-info {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 0.85rem !important;
+}
+
+.app-side #userName,
+body:has(.sidebar-item) .w-64.fixed #userName,
+body:has(.sidebar-item) .sidebar.fixed #userName {
+  color: #ffffff !important;
+}
+
+.app-side .text-gray-500,
+body:has(.sidebar-item) .w-64.fixed .text-gray-500,
+body:has(.sidebar-item) .sidebar.fixed .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+.app-side .rounded-full,
+body:has(.sidebar-item) .w-64.fixed .rounded-full,
+body:has(.sidebar-item) .sidebar.fixed .rounded-full {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+/* Navigation links */
+.app-side .sidebar-item,
+body:has(.sidebar-item) .w-64.fixed .sidebar-item,
+body:has(.sidebar-item) .sidebar.fixed .sidebar-item {
+  color: #cbd5e1 !important;
+  border-radius: 0.75rem !important;
+  margin: 0 !important;
+  font-weight: 500;
+  transition: all 0.22s ease !important;
+}
+
+.app-side .sidebar-item i,
+body:has(.sidebar-item) .w-64.fixed .sidebar-item i,
+body:has(.sidebar-item) .sidebar.fixed .sidebar-item i {
+  color: #94a3b8;
+  transition: color 0.22s ease;
+}
+
+.app-side .sidebar-item:hover,
+body:has(.sidebar-item) .w-64.fixed .sidebar-item:hover,
+body:has(.sidebar-item) .sidebar.fixed .sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+  color: #ffffff !important;
+  transform: translateX(4px);
+  box-shadow: none !important;
+}
+
+.app-side .sidebar-item:hover i,
+body:has(.sidebar-item) .w-64.fixed .sidebar-item:hover i,
+body:has(.sidebar-item) .sidebar.fixed .sidebar-item:hover i {
+  color: #38bdf8;
+}
+
+.app-side .sidebar-item.active,
+body:has(.sidebar-item) .w-64.fixed .sidebar-item.active,
+body:has(.sidebar-item) .sidebar.fixed .sidebar-item.active {
+  background: linear-gradient(135deg, #2563eb 0%, #6366f1 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px -4px rgba(59, 130, 246, 0.60) !important;
+  transform: none;
+}
+
+.app-side .sidebar-item.active i,
+body:has(.sidebar-item) .w-64.fixed .sidebar-item.active i,
+body:has(.sidebar-item) .sidebar.fixed .sidebar-item.active i {
+  color: #ffffff !important;
+}
+
+/* Bottom Logout bar */
+.app-side > .border-t,
+body:has(.sidebar-item) .w-64.fixed > .border-t,
+body:has(.sidebar-item) .sidebar.fixed > .border-t {
+  position: static !important;
+  width: 100% !important;
+  margin-top: auto;
+  background: rgba(15, 23, 42, 0.55) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+  padding: 1rem 1.25rem !important;
+}
+
+.app-side button[onclick*="logout"],
+body:has(.sidebar-item) .w-64.fixed button[onclick*="logout"],
+body:has(.sidebar-item) .sidebar.fixed button[onclick*="logout"] {
+  color: #fca5a5 !important;
+  padding: 0.65rem 0.9rem !important;
+  border-radius: 0.75rem !important;
+  font-weight: 500;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.app-side button[onclick*="logout"] i,
+body:has(.sidebar-item) .w-64.fixed button[onclick*="logout"] i,
+body:has(.sidebar-item) .sidebar.fixed button[onclick*="logout"] i {
+  color: #f87171 !important;
+}
+
+.app-side button[onclick*="logout"]:hover,
+body:has(.sidebar-item) .w-64.fixed button[onclick*="logout"]:hover,
+body:has(.sidebar-item) .sidebar.fixed button[onclick*="logout"]:hover {
+  background: rgba(239, 68, 68, 0.20) !important;
+  color: #fecaca !important;
+  transform: translateX(3px);
+}
+
+/* ==================== PHONE & TABLET RESPONSIVE LAYOUT ==================== */
 .menu-btn, .menu-backdrop { display: none; }
 img, video, canvas, iframe { max-width: 100%; }
 
 @media (max-width: 1023px) {
   html, body { overflow-x: hidden; }
 
-  /* App pages: sidebar becomes a slide-in drawer */
   body .app-shell { display: block !important; height: auto !important; min-height: 100vh; }
   body .app-shell > .app-side {
     position: fixed !important; top: 0; bottom: 0; left: 0; height: 100% !important;
-    width: 17rem !important; max-width: 85vw; z-index: 1000; background: #fff;
+    width: 17rem !important; max-width: 85vw; z-index: 1000;
     display: flex; flex-direction: column; overflow-y: auto;
     transform: translateX(-100%); visibility: hidden;
     transition: transform .25s ease, visibility .25s;
@@ -18,7 +219,7 @@ img, video, canvas, iframe { max-width: 100%; }
   body .app-side > * { flex-shrink: 0; }
   body .app-side > .absolute { position: static !important; width: 100% !important; margin-top: auto; }
   body .app-side span { display: inline !important; }
-  body .app-side .user-info { display: block !important; }
+  body .app-side .user-info { display: flex !important; }
   body .app-shell > .app-main {
     margin-left: 0 !important; width: 100%; min-width: 0;
     padding: 4.5rem 1rem 1.5rem !important; overflow: visible !important;
@@ -27,23 +228,22 @@ img, video, canvas, iframe { max-width: 100%; }
   .menu-btn {
     display: flex; position: fixed; top: .75rem; left: .75rem; z-index: 1001;
     width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center;
-    border: 0; border-radius: .75rem; background: #2563eb; color: #fff;
-    font-size: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    border: 0; border-radius: .75rem;
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #fff; font-size: 1.5rem; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
   }
   body.nav-open .menu-btn { left: auto; right: .75rem; }
   body.nav-open .menu-backdrop {
-    display: block; position: fixed; inset: 0; z-index: 999; background: rgba(15,23,42,.5);
+    display: block; position: fixed; inset: 0; z-index: 999; background: rgba(15, 23, 42, .55);
   }
 
   .app-main table { display: block; max-width: 100%; overflow-x: auto; }
   .app-main .grid > * { min-width: 0; }
-  /* 16px stops iPhone from zooming into inputs */
   input, select, textarea { font-size: 16px !important; max-width: 100%; }
 }
 
 @media (max-width: 640px) {
   .app-main { overflow-wrap: anywhere; }
-  /* header rows, button rows and tab rows wrap instead of overflowing */
   .app-main .flex.justify-between,
   .app-main .flex.space-x-2, .app-main .flex.space-x-3,
   .app-main .flex.space-x-4, .app-main .flex.space-x-6 { flex-wrap: wrap; gap: .75rem; }
@@ -55,17 +255,14 @@ img, video, canvas, iframe { max-width: 100%; }
   .app-main .text-4xl { font-size: 1.75rem !important; line-height: 2.25rem !important; }
   .app-main .text-3xl { font-size: 1.5rem !important; line-height: 2rem !important; }
 
-  /* Landing page */
   #home h1 { font-size: 2.25rem !important; line-height: 1.15 !important; }
   #home .grid-cols-3 { gap: 1rem; }
   #home a.px-8 { width: 100%; text-align: center; }
 
-  /* diet plan: tabs scroll sideways, meal card gets the full width */
   .app-main .tab-button { flex: 0 0 auto; white-space: nowrap; }
   .app-main .flex.items-start.justify-between > .flex-1 { flex-basis: 100%; }
   .app-main h3 + span { white-space: nowrap; }
 
-  /* chat: enough height to read the messages */
   .app-main :has(> #chatMessages) { height: 75vh !important; }
   .app-main #chatMessages { min-height: 0; }
   .app-main div:has(> .quick-reply) { flex-wrap: nowrap; overflow-x: auto; }
@@ -74,8 +271,6 @@ img, video, canvas, iframe { max-width: 100%; }
   .app-main #messageInput { min-width: 0; }
 }
 
-/* Separate portrait photos for phones.
-   NOTE: file names below must match assets/images exactly (they really end in .jpg.jpg). */
 @media (max-width: 768px) and (orientation: portrait) {
   #home {
     background-image: url('../assets/images/hero-bg-mobile.jpg.jpg'), url('../assets/images/hero-bg.jpg.png');
@@ -84,7 +279,6 @@ img, video, canvas, iframe { max-width: 100%; }
     background-repeat: no-repeat;
   }
 
-  /* iOS/Android ignore background-attachment: fixed on body, so draw the photo on a fixed layer instead */
   body.auth-page { background-image: none !important; background-color: #0f172a; }
   body.auth-page::after {
     content: ''; position: fixed; inset: 0; z-index: -1;
@@ -98,9 +292,7 @@ img, video, canvas, iframe { max-width: 100%; }
   }
 }
 
-/* ===== Login / Signup responsive (desktop 1024px+ unchanged) ===== */
 @media (max-width: 1023px) {
-  /* tablets: card in the centre instead of pushed to the left */
   body.auth-page { justify-content: center !important; padding: 1rem !important; min-height: 100vh; min-height: 100dvh; }
   body.auth-page > .w-full { width: 100%; margin: 0 auto; }
 }
@@ -112,20 +304,15 @@ img, video, canvas, iframe { max-width: 100%; }
   body.auth-page h2 { font-size: 1.5rem !important; line-height: 2rem !important; }
   body.auth-page .glass-card > p { margin-bottom: 1.25rem !important; font-size: .9rem; }
 
-  /* tighter spacing between fields */
   body.auth-page form .mb-6 { margin-bottom: 1rem !important; }
   body.auth-page form .grid { gap: 1rem !important; }
   body.auth-page form .grid > * { min-width: 0; }
   body.auth-page form input,
   body.auth-page form select { padding-top: .7rem; padding-bottom: .7rem; }
 
-  /* remember me / forgot password wraps instead of overflowing */
   body.auth-page form .flex.justify-between { flex-wrap: wrap; gap: .5rem; }
-
-  /* demo credentials box */
   body.auth-page form .bg-blue-50 { padding: .75rem; overflow-wrap: anywhere; }
 
-  /* Google / Facebook buttons */
   body.auth-page .grid-cols-2 { gap: .75rem !important; }
   body.auth-page .grid-cols-2 > button { padding: .6rem .5rem; font-size: .9rem; }
 }
