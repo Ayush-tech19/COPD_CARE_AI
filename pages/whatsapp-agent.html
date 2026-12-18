@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WhatsApp Agent - COPD Care AI</title>
+    <title>AI Powered ChatBot - COPD Care AI</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -22,7 +22,7 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
         }
-        .whatsapp-bg { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); }
+        .chat-bg { background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%); }
         .chat-message {
             max-width: 75%;
             margin-bottom: 16px;
@@ -97,9 +97,9 @@
                         <i class="fas fa-map-marker-alt w-6"></i>
                         <span>Doctor Search</span>
                     </a>
-                    <a href="whatsapp-agent.html" class="sidebar-item active flex items-center space-x-3 px-4 py-3 rounded-lg">
-                        <i class="fab fa-whatsapp w-6"></i>
-                        <span>WhatsApp Agent</span>
+                    <a href="chatbot.html" class="sidebar-item active flex items-center space-x-3 px-4 py-3 rounded-lg">
+                        <i class="fas fa-comments w-6"></i>
+                        <span>Chatbot</span>
                     </a>
                     <a href="settings.html" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-600 hover:text-white">
                         <i class="fas fa-cog w-6"></i>
@@ -122,14 +122,9 @@
             <!-- Header -->
             <div class="flex justify-between items-center mb-8">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-800 mb-2">WhatsApp AI Agent</h1>
+                    <h1 class="text-3xl font-bold text-gray-800 mb-2">AI Powered ChatBot</h1>
                     <p class="text-gray-600">24/7 AI-powered assistance for your COPD management</p>
                 </div>
-
-                <button onclick="connectWhatsApp()" class="whatsapp-bg text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition">
-                    <i class="fab fa-whatsapp mr-2 text-xl"></i>
-                    Connect to WhatsApp
-                </button>
             </div>
 
             <!-- Main Grid -->
@@ -138,13 +133,13 @@
                 <div class="lg:col-span-2">
                     <div class="bg-white rounded-xl shadow-sm h-[600px] flex flex-col">
                         <!-- Chat Header -->
-                        <div class="whatsapp-bg text-white p-4 rounded-t-xl flex items-center space-x-3">
+                        <div class="chat-bg text-white p-4 rounded-t-xl flex items-center space-x-3">
                             <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
-                                <i class="fab fa-whatsapp text-3xl text-green-600"></i>
+                                <i class="fas fa-robot text-2xl text-blue-600"></i>
                             </div>
                             <div>
                                 <h3 class="font-semibold">COPD Care AI Assistant</h3>
-                                <p class="text-sm text-white/80">Typically replies instantly</p>
+                                <p class="text-sm text-white/80">Ask me anything about COPD</p>
                             </div>
                             <span class="ml-auto bg-green-300 text-green-800 text-xs px-2 py-1 rounded-full">Online</span>
                         </div>
@@ -184,7 +179,7 @@
                                 <input type="text" id="messageInput" placeholder="Type your message..."
                                        class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                                        onkeypress="handleKeyPress(event)">
-                                <button onclick="sendMessage()" class="whatsapp-bg text-white px-6 py-3 rounded-lg hover:shadow-lg">
+                                <button onclick="sendMessage()" class="chat-bg text-white px-6 py-3 rounded-lg hover:shadow-lg">
                                     <i class="fas fa-paper-plane"></i>
                                 </button>
                             </div>
@@ -194,48 +189,6 @@
 
                 <!-- Right Sidebar -->
                 <div class="space-y-6">
-                    <!-- WhatsApp Integration Card -->
-                    <div class="bg-white rounded-xl shadow-sm p-6">
-                        <h3 class="text-lg font-bold text-gray-800 mb-4">WhatsApp Integration</h3>
-
-                        <div class="space-y-4">
-                            <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
-                                <i class="fab fa-whatsapp text-2xl text-green-600"></i>
-                                <div>
-                                    <p class="font-semibold">Get reminders on WhatsApp</p>
-                                    <p class="text-sm text-gray-600">Daily respiratory tips and medicine alerts</p>
-                                </div>
-                            </div>
-
-                            <div class="border-t pt-4">
-                                <h4 class="font-semibold mb-3">Connect via WhatsApp</h4>
-                                <p class="text-sm text-gray-600 mb-3">Get instant notifications and chat with AI on WhatsApp</p>
-
-                                <div class="space-y-3">
-                                    <label class="flex items-center space-x-3">
-                                        <input type="radio" name="connect" checked class="text-blue-600">
-                                        <span class="text-sm">Send invite via WhatsApp</span>
-                                    </label>
-                                    <label class="flex items-center space-x-3">
-                                        <input type="radio" name="connect" class="text-blue-600">
-                                        <span class="text-sm">Scan QR code</span>
-                                    </label>
-                                </div>
-
-                                <div class="mt-4 flex justify-center">
-                                    <div class="bg-gray-100 p-4 rounded-lg w-32 h-32 flex items-center justify-center">
-                                        <i class="fas fa-qrcode text-6xl text-gray-400"></i>
-                                    </div>
-                                </div>
-
-                                <p class="text-xs text-center text-gray-500 mt-2">Scan to connect on WhatsApp</p>
-                            </div>
-
-                            <button onclick="connectWhatsApp()" class="w-full whatsapp-bg text-white py-3 rounded-lg font-semibold">
-                                <i class="fab fa-whatsapp mr-2"></i>Connect Now
-                            </button>
-                        </div>
-                    </div>
 
                     <!-- Quick Actions -->
                     <div class="bg-white rounded-xl shadow-sm p-6">
@@ -271,7 +224,7 @@
                         <div class="space-y-3">
                             <div class="flex items-center justify-between p-2 hover:bg-gray-50 rounded-lg">
                                 <div class="flex items-center space-x-3">
-                                    <i class="fab fa-whatsapp text-green-600"></i>
+                                    <i class="fas fa-comment-dots text-blue-600"></i>
                                     <div>
                                         <p class="text-sm font-medium">Medicine Reminder</p>
                                         <p class="text-xs text-gray-500">2 hours ago</p>
@@ -282,7 +235,7 @@
 
                             <div class="flex items-center justify-between p-2 hover:bg-gray-50 rounded-lg">
                                 <div class="flex items-center space-x-3">
-                                    <i class="fab fa-whatsapp text-green-600"></i>
+                                    <i class="fas fa-comment-dots text-blue-600"></i>
                                     <div>
                                         <p class="text-sm font-medium">Breathing Exercises</p>
                                         <p class="text-xs text-gray-500">Yesterday</p>
@@ -293,7 +246,7 @@
 
                             <div class="flex items-center justify-between p-2 hover:bg-gray-50 rounded-lg">
                                 <div class="flex items-center space-x-3">
-                                    <i class="fab fa-whatsapp text-green-600"></i>
+                                    <i class="fas fa-comment-dots text-blue-600"></i>
                                     <div>
                                         <p class="text-sm font-medium">Risk Assessment</p>
                                         <p class="text-xs text-gray-500">Recent</p>
@@ -311,6 +264,7 @@
     <script>
         const user = JSON.parse(localStorage.getItem('user'));
         let userPrediction = null;
+        const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
         if (!user) {
             window.location.href = 'login.html';
@@ -362,7 +316,7 @@
             const message = input.value.trim();
 
             if (message) {
-                addMessage(message, 'user');
+                addMessage(esc(message), 'user');
                 input.value = '';
 
                 setTimeout(() => {
@@ -377,7 +331,7 @@
         }
 
         function sendQuickReply(reply) {
-            addMessage(reply, 'user');
+            addMessage(esc(reply), 'user');
             setTimeout(() => {
                 addMessage(getBotResponse(reply), 'bot');
             }, 800);
@@ -415,18 +369,12 @@
             else if (lowerMsg.includes('doctor') || lowerMsg.includes('specialist')) {
                 return "👨‍⚕️ Open the Doctor Search page to view nearby pulmonologists and hospitals on the map and book an appointment.";
             }
-            else if (lowerMsg.includes('hello') || lowerMsg.includes('hi')) {
+            else if (/^(hi|hello|hey|namaste)\b/.test(lowerMsg)) {
                 return "Hello! How can I assist you with your COPD management today?";
             }
             else {
-                return "I understand you're asking about \"" + message + "\". For detailed AI medical support, click 'Connect to WhatsApp' to chat directly with our LungGuard WhatsApp assistant.";
+                return "I understand you're asking about \"" + esc(message) + "\". I can help with your risk level, breathing exercises, finding a doctor and general COPD questions. For anything about your own health, please consult a doctor.";
             }
-        }
-
-        function connectWhatsApp() {
-            const phoneNumber = "+14155238886";
-            const message = encodeURIComponent("join refer-evidence");
-            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
         }
 
         function setReminder() {
@@ -434,11 +382,16 @@
         }
 
         function shareReport() {
-            const phoneNumber = "+14155238886";
             const summary = userPrediction
-                ? `My COPD Risk Result: ${userPrediction.riskLevel} (${userPrediction.riskScore}%)`
-                : `Hello, I would like assistance with my COPD health check.`;
-            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(summary)}`, '_blank');
+                ? `My COPD Risk Result: ${userPrediction.riskLevel} (${userPrediction.riskScore}%) - COPD Care AI`
+                : 'I would like assistance with my COPD health check. - COPD Care AI';
+            if (navigator.share) {
+                navigator.share({ title: 'COPD Health Report', text: summary }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(summary).then(() => alert('Report summary copied to clipboard!'));
+            } else {
+                alert(summary);
+            }
         }
 
         function emergencyContact() {
