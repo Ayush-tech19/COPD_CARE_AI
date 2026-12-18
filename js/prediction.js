@@ -1,4 +1,5 @@
-/* prediction.js
+/*
+ * prediction.js
  * COPD Care AI - prediction page logic
  * - Flask backend ke /predict endpoint ko call karta hai (numeric model + X-ray model)
  * - Result card dikhata hai (risk score + X-ray finding + bounding boxes)
@@ -9,10 +10,20 @@
  *   oxygen, fev1Fvc, fev1, eosinophil, dlco, aat, aur X-ray ke liye <input type="file">
  * Ye file id ya name se field dhundti hai (case / - / _ ignore karke).
  */
+window.predictCOPD = async function (file) {
+    const { Client } = await import('https://esm.sh/@gradio/client');
+    const client = await Client.connect('Ayush-being-19/copd-care-api-cpu');
+
+    // Pehle positional array [file] try karo; agar fn_index alag ho to 0 -> 1 / 2 check karna
+    const res = await client.predict(0, [file]);
+    return res.data;
+};
 (function () {
     'use strict';
 
-    const API_BASE = location.protocol.startsWith('http') ? '' : 'https://copd-care-ai-1.onrender.com';
+    const API_BASE = (location.hostname === '127.0.0.1' || location.hostname === 'localhost' || !location.protocol.startsWith('http'))
+    ? 'https://copd-care-ai-1.onrender.com'
+    : '';
     const REQUEST_TIMEOUT_MS = 170000; // pehli X-ray request par model load hota hai, isliye lamba timeout
 
     // ---------- field lookup ----------
@@ -70,7 +81,13 @@
     }
 
     // ---------- helpers ----------
-    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+        '&': '&',
+        '<': '<',
+        '>': '>',
+        '"': '"',
+       "'": '&#39;'
+    }[c]));
 
     function fallbackRecommendations(level) {
         const r = {
@@ -95,8 +112,12 @@
         } catch (e) { /* ignore */ }
         if (btn) {
             btn.disabled = on;
-            if (on) { btn.dataset.label = btn.textContent; btn.textContent = 'Analyzing...'; }
-            else if (btn.dataset.label) btn.textContent = btn.dataset.label;
+            if (on) {
+                btn.dataset.label = btn.textContent;
+                btn.textContent = 'Analyzing...';
+            } else if (btn.dataset.label) {
+                btn.textContent = btn.dataset.label;
+            }
         }
     }
 
@@ -126,7 +147,8 @@
     const XRAY_COLORS = { Normal: '#16a34a', Bronchitis: '#d97706', emphysema: '#dc2626' };
 
     function renderResult(box, data, xrayFile) {
-        const level = data.risk_level || (data.risk_score >= 61 ? 'High' : data.risk_score >= 31 ? 'Moderate' : 'Low');
+        const score = Number.isFinite(Number(data.risk_score)) ? Number(data.risk_score) : 0;
+        const level = data.risk_level || (score >= 61 ? 'High' : score >= 31 ? 'Moderate' : 'Low');
         const color = LEVEL_COLORS[level] || '#2563eb';
         const recs = getRecs(level);
 
@@ -154,9 +176,9 @@
                     <span style="font-weight:700;color:${color};font-size:18px;">${esc(level)} Risk</span>
                 </div>
                 <div style="margin-top:14px;height:12px;background:#f3f4f6;border-radius:999px;overflow:hidden;">
-                    <div style="height:100%;width:${Math.max(2, Math.min(100, data.risk_score))}%;background:${color};"></div>
+                    <div style="height:100%;width:${Math.max(2, Math.min(100, score))}%;background:${color};"></div>
                 </div>
-                <p style="margin:8px 0 0;color:#374151;">Risk score: <b>${esc(data.risk_score)}%</b> &middot; ${esc(data.result || '')}</p>
+                <p style="margin:8px 0 0;color:#374151;">Risk score: <b>${esc(score)}%</b> · ${esc(data.result || '')}</p>
                 <ul style="margin:14px 0 0;padding-left:20px;color:#374151;line-height:1.6;">
                     ${recs.map((r) => `<li>${esc(r)}</li>`).join('')}
                 </ul>
@@ -186,11 +208,12 @@
             ctx.lineWidth = 3;
             ctx.font = 'bold 14px sans-serif';
             (xray.detections || []).forEach((d) => {
+                if (!Array.isArray(d.box) || d.box.length < 4) return;
                 const [x1, y1, x2, y2] = d.box.map((v) => v * k);
                 const c = XRAY_COLORS[d.label] || '#2563eb';
                 ctx.strokeStyle = c;
                 ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
-                const text = `${d.label} ${(d.score * 100).toFixed(0)}%`;
+                const text = `${d.label} ${((d.score || 0) * 100).toFixed(0)}%`;
                 const tw = ctx.measureText(text).width + 8;
                 ctx.fillStyle = c;
                 ctx.fillRect(x1, Math.max(0, y1 - 20), tw, 20);
@@ -204,10 +227,11 @@
 
     // ---------- persistence (dashboard.js yehi keys padhta hai) ----------
     function savePrediction(data) {
-        const level = data.risk_level || 'Low';
+        const score = Number.isFinite(Number(data.risk_score)) ? Number(data.risk_score) : 0;
+        const level = data.risk_level || (score >= 61 ? 'High' : score >= 31 ? 'Moderate' : 'Low');
         const record = {
             success: true,
-            riskScore: data.risk_score,
+            riskScore: score,
             riskLevel: level,
             recommendations: getRecs(level),
             xrayFinding: data.xray ? data.xray.finding : null,
@@ -222,6 +246,19 @@
         } catch (e) {
             console.warn('Could not save prediction locally:', e);
         }
+    }
+
+    function normalizeHfPayload(hfRaw) {
+        const hf = Array.isArray(hfRaw) ? hfRaw[0] : hfRaw;
+        if (!hf || typeof hf !== 'object') {
+            return { finding: 'No finding', confidence: 0, detections: [], image_size: null };
+        }
+        return {
+            finding: hf.finding ?? 'No finding',
+            confidence: hf.confidence ?? 0,
+            detections: Array.isArray(hf.detections) ? hf.detections : [],
+            image_size: hf.image_size ?? null
+        };
     }
 
     // ---------- submit ----------
@@ -250,7 +287,10 @@
         const fileInput = findXrayInput();
         const xrayFile = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
         if (xrayFile) {
-            if (xrayFile.size > 10 * 1024 * 1024) { toast('X-ray image must be under 10 MB.', 'error'); return; }
+            if (xrayFile.size > 10 * 1024 * 1024) {
+                toast('X-ray image must be under 10 MB.', 'error');
+                return;
+            }
             fd.append('xray', xrayFile);
         }
 
@@ -262,10 +302,48 @@
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
         showBusy(true, btn);
+
         try {
-            const res = await fetch(`${API_BASE}/predict`, { method: 'POST', body: fd, signal: ctrl.signal });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok || data.error) throw new Error(data.error || `Server error (${res.status})`);
+            let data;
+
+            if (xrayFile && typeof window.predictCOPD === 'function') {
+                const hfRaw = await window.predictCOPD(xrayFile);
+                const xray = normalizeHfPayload(hfRaw);
+
+                // Optional: backend se tabular risk score le lo (na mile to fallback)
+                let backendData = {};
+                try {
+                    const res = await fetch(`${API_BASE}/predict`, {
+                        method: 'POST',
+                        body: fd,
+                        signal: ctrl.signal
+                    });
+                    if (res.ok) backendData = await res.json().catch(() => ({}));
+                } catch (_) {
+                    // backend offline ho to bhi X-ray result dikhao
+                }
+
+                const fallbackScore = xray.finding && xray.finding !== 'Normal' && xray.finding !== 'No finding'
+                    ? Number(xray.confidence) || 65
+                    : 15;
+
+                data = {
+                    ...backendData,
+                    risk_score: Number.isFinite(Number(backendData.risk_score)) ? Number(backendData.risk_score) : fallbackScore,
+                    risk_level: backendData.risk_level || (fallbackScore >= 61 ? 'High' : fallbackScore >= 31 ? 'Moderate' : 'Low'),
+                    result: backendData.result || `X-ray finding: ${xray.finding}`,
+                    xray
+                };
+            } else {
+                const res = await fetch(`${API_BASE}/predict`, {
+                    method: 'POST',
+                    body: fd,
+                    signal: ctrl.signal
+                });
+                data = await res.json().catch(() => ({}));
+                if (!res.ok || data.error) throw new Error(data.error || 'Server error');
+            }
+
             savePrediction(data);
             renderResult(box, data, xrayFile);
         } catch (err) {
